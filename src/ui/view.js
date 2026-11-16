@@ -134,19 +134,24 @@ export function hitTest(v, model, p, touch) {
 }
 
 const HANDLE_STEM = 22;
+const HANDLE_CLEAR = 20; // px kept between the handle and any atom, so it never sits on a label
 
 /**
- * Where the rotate handle sits for a selection of 2+ atoms: above the selection, in viewport px.
+ * Where the rotate handle sits for a selection of 2+ atoms: above the selection, in viewport px,
+ * raised until it is clear of every atom. `stem` is the length of its line down to the selection.
  * @param {ViewState} v @param {Model} model @param {Set<string>} selection
- * @returns {Point | null}
+ * @returns {(Point & { stem: number }) | null}
  */
 export function rotateHandle(v, model, selection) {
   const atoms = [...selection].map((id) => model.atoms.get(id)).filter((a) => a !== undefined);
   if (atoms.length < 2) return null;
   const points = atoms.map((a) => toScreen(v, /** @type {Point} */ (a)));
   const x = points.reduce((t, p) => t + p.x, 0) / points.length;
-  const y = Math.min(...points.map((p) => p.y)) - 14 - HANDLE_STEM;
-  return { x, y };
+  const top = Math.min(...points.map((p) => p.y)) - 14;
+  const all = [...model.atoms.values()].map((a) => toScreen(v, a));
+  let stem = HANDLE_STEM;
+  for (let tries = 0; tries < 12 && all.some((p) => Math.hypot(p.x - x, p.y - (top - stem)) < HANDLE_CLEAR); tries++) stem += 10;
+  return { x, y: top - stem, stem };
 }
 
 /** @param {Point} p @param {Point} a @param {Point} b */
@@ -162,7 +167,7 @@ function segmentDistance(p, a, b) {
  * Overlay markup, in viewport px.
  * @param {ViewState} v
  * @param {Model} model
- * @param {{ hover: import('../tools/context.js').Hit, ghost: import('../tools/context.js').Ghost | null, handle?: Point | null,
+ * @param {{ hover: import('../tools/context.js').Hit, ghost: import('../tools/context.js').Ghost | null, handle?: (Point & { stem?: number }) | null,
  *   removed?: import('../geometry/ghosts.js').Removed | null, selected?: string[] | null }} state
  */
 export function overlaySVG(v, model, state) {
@@ -180,7 +185,8 @@ export function overlaySVG(v, model, state) {
   }
   if (state.handle && !state.ghost) {
     const h = state.handle;
-    parts.push(`<line class="handle-stem" x1="${h.x}" y1="${h.y}" x2="${h.x}" y2="${h.y + HANDLE_STEM}"/><circle class="handle" cx="${h.x}" cy="${h.y}" r="7"><title>Drag to rotate (Shift: free angle)</title></circle>`);
+    // A filled button with a turn arrow and a dashed line: a control, not an atom on a bond.
+    parts.push(`<line class="handle-stem" x1="${h.x}" y1="${h.y}" x2="${h.x}" y2="${h.y + (h.stem ?? HANDLE_STEM)}"/><g class="handle" transform="translate(${h.x} ${h.y})"><title>Drag to rotate (Shift: free angle)</title><circle r="9"/><path d="M4.6 0 A4.6 4.6 0 1 1 1.6 -4.3 M1.6 -4.3 L-1.2 -6.2 M1.6 -4.3 L-0.6 -1.7"/></g>`);
   }
   const bondPx = v.s * bondLength(model);
   const { hover, ghost } = state;

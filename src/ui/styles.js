@@ -104,8 +104,10 @@ button:hover .ring-icon .knock { fill: var(--flippase-bg); }
 .proposal button.primary { background: var(--flippase-accent); border-color: var(--flippase-accent); }
 .overlay .halo { fill: none; stroke: var(--flippase-accent); stroke-width: 2.5; }
 .overlay .selected { fill: none; stroke: var(--flippase-accent); stroke-width: 2; }
-.overlay .handle { fill: var(--flippase-bg); stroke: var(--flippase-accent); stroke-width: 2; cursor: grab; }
-.overlay .handle-stem { stroke: var(--flippase-accent); stroke-width: 1.5; }
+.overlay .handle { cursor: grab; }
+.overlay .handle circle { fill: var(--flippase-accent); stroke: var(--flippase-bg); stroke-width: 1.5; }
+.overlay .handle path { fill: none; stroke: var(--flippase-bg); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.overlay .handle-stem { stroke: var(--flippase-accent); stroke-width: 1.2; stroke-dasharray: 2 3; }
 .overlay .lasso { fill: var(--flippase-accent); fill-opacity: .08; stroke: var(--flippase-accent); stroke-dasharray: 4 3; }
 .empty {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
