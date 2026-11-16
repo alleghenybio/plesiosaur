@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.vite/
+coverage/
+.venv/
+__pycache__/
+# Local experiments, not part of the package
+spikes/

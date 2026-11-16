@@ -1,0 +1,532 @@
+[
+ {
+  "name": "aspirin",
+  "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "caffeine",
+  "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "ibuprofen",
+  "smiles": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "acetaminophen",
+  "smiles": "CC(=O)NC1=CC=C(C=C1)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "naproxen",
+  "smiles": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "atorvastatin",
+  "smiles": "CC(C)C1=C(C(=C(N1CC[C@H](C[C@H](CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "imatinib",
+  "smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sildenafil",
+  "smiles": "CCCC1=NN(C2=C1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "esomeprazole",
+  "smiles": "CC1=CN=C(C(=C1OC)C)C[S@](=O)C2=NC3=C(N2)C=C(C=C3)OC",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "diazepam",
+  "smiles": "CN1C(=O)CN=C(C2=C1C=CC(=C2)Cl)C3=CC=CC=C3",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "morphine",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "quinine",
+  "smiles": "COC1=CC2=C(C=CN=C2C=C1)[C@H]([C@@H]3C[C@@H]4CCN3C[C@@H]4C=C)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "artemisinin",
+  "smiles": "C[C@@H]1CC[C@H]2[C@H](C(=O)O[C@H]3[C@@]24[C@H]1CC[C@](O3)(OO4)C)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "paclitaxel",
+  "smiles": "CC1=C2[C@H](C(=O)[C@@]3([C@H](C[C@@H]4[C@]([C@H]3[C@@H]([C@@](C2(C)C)(C[C@@H]1OC(=O)[C@@H]([C@H](C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "erythromycin",
+  "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "azithromycin",
+  "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](N(C[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "cyclosporin A",
+  "smiles": "CC[C@H]1C(=O)N(CC(=O)N([C@H](C(=O)N[C@H](C(=O)N([C@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N1)[C@@H]([C@H](C)C/C=C/C)O)C)C(C)C)C)CC(C)C)C)CC(C)C)C)C)C)CC(C)C)C)C(C)C)CC(C)C)C)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sirolimus",
+  "smiles": "C[C@@H]1CC[C@H]2C[C@@H](/C(=C/C=C/C=C/[C@H](C[C@H](C(=O)[C@@H]([C@@H](/C(=C/[C@H](C(=O)C[C@H](OC(=O)[C@@H]3CCCCN3C(=O)C(=O)[C@@]1(O2)O)[C@H](C)C[C@@H]4CC[C@H]([C@@H](C4)OC)O)C)/C)O)OC)C)C)/C)OC",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "vancomycin",
+  "smiles": "C[C@H]1[C@H]([C@@](C[C@@H](O1)O[C@@H]2[C@H]([C@@H]([C@H](O[C@H]2OC3=C4C=C5C=C3OC6=C(C=C(C=C6)[C@H]([C@H](C(=O)N[C@H](C(=O)N[C@H]5C(=O)N[C@@H]7C8=CC(=C(C=C8)O)C9=C(C=C(C=C9O)O)[C@H](NC(=O)[C@H]([C@@H](C1=CC(=C(O4)C=C1)Cl)O)NC7=O)C(=O)O)CC(=O)N)NC(=O)[C@@H](CC(C)C)NC)O)Cl)CO)O)O)(C)N)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "rifampicin",
+  "smiles": "C[C@H]1/C=C/C=C(\\C(=O)NC2=C(C(=C3C(=C2O)C(=C(C4=C3C(=O)[C@](O4)(O/C=C/[C@@H]([C@H]([C@H]([C@@H]([C@@H]([C@@H]([C@H]1O)C)O)C)OC(=O)C)C)OC)C)C)O)O)/C=N/N5CCN(CC5)C)/C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "tamoxifen",
+  "smiles": "CC/C(=C(\\C1=CC=CC=C1)/C2=CC=C(C=C2)OCCN(C)C)/C3=CC=CC=C3",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "fluoxetine",
+  "smiles": "CNCCC(C1=CC=CC=C1)OC2=CC=C(C=C2)C(F)(F)F",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sertraline",
+  "smiles": "CN[C@H]1CC[C@H](C2=CC=CC=C12)C3=CC(=C(C=C3)Cl)Cl",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "escitalopram",
+  "smiles": "CN(C)CCC[C@@]1(C2=C(CO1)C=C(C=C2)C#N)C3=CC=C(C=C3)F",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "warfarin",
+  "smiles": "CC(=O)CC(C1=CC=CC=C1)C2=C(C3=CC=CC=C3OC2=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "metformin",
+  "smiles": "CN(C)C(=N)N=C(N)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "nicotine",
+  "smiles": "CN1CCC[C@H]1C2=CN=CC=C2",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "cocaine",
+  "smiles": "CN1[C@H]2CC[C@@H]1[C@H]([C@H](C2)OC(=O)C3=CC=CC=C3)C(=O)OC",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "estradiol",
+  "smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "cholesterol",
+  "smiles": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "dexamethasone",
+  "smiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "oseltamivir",
+  "smiles": "CCC(CC)O[C@@H]1C=C(C[C@@H]([C@H]1NC(=O)C)N)C(=O)OCC",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "zanamivir",
+  "smiles": "CC(=O)N[C@@H]1[C@H](C=C(O[C@H]1[C@@H]([C@@H](CO)O)O)C(=O)O)N=C(N)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "remdesivir",
+  "smiles": "CCC(CC)COC(=O)[C@H](C)N[P@](=O)(OC[C@@H]1[C@H]([C@H]([C@](O1)(C#N)C2=CC=C3N2N=CN=C3N)O)O)OC4=CC=CC=C4",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sofosbuvir",
+  "smiles": "C[C@@H](C(=O)OC(C)C)N[P@](=O)(OC[C@@H]1[C@H]([C@@]([C@@H](O1)N2C=CC(=O)NC2=O)(C)F)O)OC3=CC=CC=C3",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "ritonavir",
+  "smiles": "CC(C)C1=NC(=CS1)CN(C)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CC2=CC=CC=C2)C[C@@H]([C@H](CC3=CC=CC=C3)NC(=O)OCC4=CN=CS4)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "darunavir",
+  "smiles": "CC(C)CN(C[C@H]([C@H](CC1=CC=CC=C1)NC(=O)O[C@H]2CO[C@@H]3[C@H]2CCO3)O)S(=O)(=O)C4=CC=C(C=C4)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "captopril",
+  "smiles": "C[C@H](CS)C(=O)N1CCC[C@H]1C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "lisinopril",
+  "smiles": "C1C[C@H](N(C1)C(=O)[C@H](CCCCN)N[C@@H](CCC2=CC=CC=C2)C(=O)O)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "losartan",
+  "smiles": "CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "celecoxib",
+  "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sulfamethoxazole",
+  "smiles": "CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "ciprofloxacin",
+  "smiles": "C1CC1N2C=C(C(=O)C3=CC(=C(C=C32)N4CCNCC4)F)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "levofloxacin",
+  "smiles": "C[C@H]1COC2=C3N1C=C(C(=O)C3=CC(=C2N4CCN(CC4)C)F)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "isoniazid",
+  "smiles": "C1=CN=CC=C1C(=O)NN",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "hydroxychloroquine",
+  "smiles": "CCN(CCCC(C)NC1=C2C=CC(=CC2=NC=C1)Cl)CCO",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "tretinoin",
+  "smiles": "CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/C(=O)O)/C)/C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "acetylcholine chloride",
+  "smiles": "CC(=O)OCC[N+](C)(C)C.[Cl-]",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "pralidoxime",
+  "smiles": "C[N+]1=CC=CC=C1/C=N/O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "suxamethonium",
+  "smiles": "C[N+](C)(C)CCOC(=O)CCC(=O)OCC[N+](C)(C)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sodium valproate",
+  "smiles": "CCCC(CCC)C(=O)[O-].[Na+]",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "tryptophan",
+  "smiles": "C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "guanine",
+  "smiles": "C1=NC2=C(N1)C(=O)NC(=N2)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "nitrofurantoin",
+  "smiles": "C1C(=O)NC(=O)N1/N=C/C2=CC=C(O2)[N+](=O)[O-]",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "metronidazole",
+  "smiles": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "duloxetine",
+  "smiles": "CNCC[C@@H](C1=CC=CS1)OC2=CC=CC3=CC=CC=C32",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "fluorouracil",
+  "smiles": "C1=C(C(=O)NC(=O)N1)F",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "fluconazole",
+  "smiles": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "deutetrabenazine",
+  "smiles": "[2H]C([2H])([2H])OC1=C(C=C2[C@@H]3CC(=O)[C@H](CN3CCC2=C1)CC(C)C)OC([2H])([2H])[2H]",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sucrose",
+  "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "benzylpenicillin",
+  "smiles": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)CC3=CC=CC=C3)C(=O)O)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "amoxicillin",
+  "smiles": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)[C@@H](C3=CC=C(C=C3)O)N)C(=O)O)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "cefalexin",
+  "smiles": "CC1=C(N2[C@@H]([C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)SC1)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "ceftriaxone",
+  "smiles": "CN1C(=NC(=O)C(=O)N1)SCC2=C(N3[C@@H]([C@@H](C3=O)NC(=O)/C(=N\\OC)/C4=CSC(=N4)N)SC2)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "meropenem",
+  "smiles": "C[C@@H]1[C@@H]2[C@H](C(=O)N2C(=C1S[C@H]3C[C@H](NC3)C(=O)N(C)C)C(=O)O)[C@@H](C)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "imipenem",
+  "smiles": "C[C@H]([C@@H]1[C@H]2CC(=C(N2C1=O)C(=O)O)SCCN=CN)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "aztreonam",
+  "smiles": "C[C@H]1[C@@H](C(=O)N1S(=O)(=O)O)NC(=O)/C(=N\\OC(C)(C)C(=O)O)/C2=CSC(=N2)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "clavulanic acid",
+  "smiles": "C1[C@@H]2N(C1=O)[C@H](/C(=C/CO)/O2)C(=O)O",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "sulbactam",
+  "smiles": "CC1([C@@H](N2[C@H](S1(=O)=O)CC2=O)C(=O)O)C",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "tazobactam",
+  "smiles": "C[C@@]1([C@@H](N2[C@H](S1(=O)=O)CC2=O)C(=O)O)CN3C=CN=N3",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "avibactam",
+  "smiles": "C1C[C@H](N2C[C@@H]1N(C2=O)OS(=O)(=O)O)C(=O)N",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "strychnine",
+  "smiles": "C1CN2CC3=CCO[C@H]4CC(=O)N5[C@H]6[C@H]4[C@H]3C[C@H]2[C@@]61C7=CC=CC=C75",
+  "source": "PubChem by name, 2026-10-20"
+ },
+ {
+  "name": "unspecified E/Z",
+  "smiles": "CC=CC",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "Z alkene",
+  "smiles": "C/C=C\\C",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "E alkene",
+  "smiles": "C/C=C/C",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "unspecified centre",
+  "smiles": "CC(N)C(=O)O",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "halo chiral",
+  "smiles": "F[C@](Cl)(Br)I",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "sulfoxide stereo",
+  "smiles": "C[S@](=O)c1ccccc1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "cis ring stereo",
+  "smiles": "C[C@H]1CC[C@@H](C)CC1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "deuterium",
+  "smiles": "[2H]C([2H])([2H])Oc1ccccc1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "carbon-13",
+  "smiles": "[13CH3]C(=O)O",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "quaternary ammonium",
+  "smiles": "C[N+](C)(C)C",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "pyridine N-oxide",
+  "smiles": "[O-][n+]1ccccc1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "pyrrole",
+  "smiles": "c1cc[nH]c1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "zwitterion",
+  "smiles": "[NH3+]CC(=O)[O-]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "salt",
+  "smiles": "[Na+].[Cl-]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "disconnected",
+  "smiles": "CCO.O",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "single atom",
+  "smiles": "C",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "methyl radical",
+  "smiles": "[CH3]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "carbene",
+  "smiles": "[CH2]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "nitro",
+  "smiles": "C[N+](=O)[O-]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "azide",
+  "smiles": "CN=[N+]=[N-]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "allene",
+  "smiles": "CC=C=CC",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "nitrile",
+  "smiles": "CC#N",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "explicit H kept",
+  "smiles": "[H]C([H])([H])[H]",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "hypervalent S",
+  "smiles": "CS(=O)(=O)O",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "phosphate",
+  "smiles": "OP(=O)(O)OCC",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "boronic acid",
+  "smiles": "OB(O)c1ccccc1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "selenium",
+  "smiles": "C[Se]C",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "anomeric unspecified",
+  "smiles": "OCC1OC(O)C(O)C(O)C1O",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "thiophene",
+  "smiles": "c1ccsc1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "tetrazole",
+  "smiles": "c1nnn[nH]1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "indole",
+  "smiles": "c1ccc2[nH]ccc2c1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "charged aromatic",
+  "smiles": "c1cc[n+](C)cc1",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "triple+double",
+  "smiles": "C#CC=C",
+  "source": "hand-written edge case"
+ },
+ {
+  "name": "empty-ish H2",
+  "smiles": "[H][H]",
+  "source": "hand-written edge case"
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "name": "flippase",
+  "version": "0.0.0",
+  "description": "An editing-first 2D molecule editor web component built on RDKit.js",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "main": "./dist/flippase.js",
+  "module": "./dist/flippase.js",
+  "exports": {
+    ".": "./dist/flippase.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "./src/index.js",
+    "./dist/flippase.js"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p jsconfig.json",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@rdkit/rdkit": ">=2025.3.4-1.0.0"
+  },
+  "devDependencies": {
+    "@rdkit/rdkit": "2025.3.4-1.0.0",
+    "eslint": "10.13.0",
+    "rdkit-latest": "npm:@rdkit/rdkit@2026.9.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "vitest": "5.0.5"
+  }
+}

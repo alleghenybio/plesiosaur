@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flippase demo</title>
+<style>
+  :root { --bg: #f6f7f9; --surface: #fff; --fg: #1f2328; --muted: #5d6570; --border: #d8dce2; --accent: #2563eb; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 48px; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  select, input, button, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+  button { cursor: pointer; }
+  flippase-editor { height: min(70vh, 620px); }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 760px) { .panels { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+  .panel h2 { font-size: 14px; margin: 0 0 6px; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-all; font-size: 12.5px; max-height: 260px; overflow: auto; }
+  textarea { width: 100%; font: 12.5px ui-monospace, Menlo, monospace; min-height: 70px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--surface); }
+</style>
+</head>
+<body>
+<main>
+  <h1>flippase demo</h1>
+  <p class="sub" id="build">Loading RDKit.js…</p>
+  <div class="controls">
+    <label>Molecule <select id="pick"></select></label>
+    <button id="load" type="button">Load</button>
+    <span class="hint">Click an atom for quick edits (drag the popover by its grip). Hover an atom or bond and press <kbd>Delete</kbd> to remove it. Drag empty space to pan, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+scroll to zoom, <kbd>Shift</kbd>+drag to select. Stereo tool (wedge icon): click a bond to cycle wedge → hash → wavy → plain, an atom to invert it, a double bond to flip E/Z.</span>
+  </div>
+  <flippase-editor id="editor" show-done></flippase-editor>
+  <div class="panels">
+    <div class="panel">
+      <h2>Output</h2>
+      <pre id="out"></pre>
+    </div>
+    <div class="panel">
+      <h2>Send a command (what an agent or script would do)</h2>
+      <textarea id="cmd" spellcheck="false">{ "op": "placeTemplate", "template": "CF3", "at": { "atom": "a1" } }</textarea>
+      <div class="controls" style="margin-top:6px"><button id="send" type="button">dispatch()</button><button id="propose" type="button">propose()</button><button id="undo" type="button">undo()</button></div>
+      <div class="controls" style="margin-top:6px"><button id="mapped" type="button">Mapped SMILES ↓</button><button id="structure" type="button">proposeStructure()</button>
+        <span class="hint">A tool that returns whole molecules: fill the box with the drawing's mapped SMILES (<code>:n</code> is atom <code>an</code>), edit it, propose it.</span></div>
+      <pre id="result"></pre>
+    </div>
+  </div>
+</main>
+<script type="module">
+  const PKG = new URLSearchParams(location.search).get('rdkit') === 'latest' ? 'rdkit-latest' : '@rdkit/rdkit';
+  const $ = (id) => document.getElementById(id);
+  await new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = `/node_modules/${PKG}/dist/RDKit_minimal.js`;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('could not load RDKit.js'));
+    document.head.append(s);
+  });
+  const RDKit = await window.initRDKitModule({ locateFile: (f) => `/node_modules/${PKG}/dist/${f}` });
+  RDKit.disable_logging();
+  const { Flippase } = await import('/src/index.js');
+  const setup = Flippase.useRDKit(RDKit);
+  $('build').textContent = setup.ok ? `RDKit ${RDKit.version()} (${PKG}) · flippase source build` : `RDKit is missing: ${setup.missing.join(', ')}`;
+
+  const fixtures = await (await fetch('/test/fixtures/molecules.json')).json();
+  for (const fx of fixtures) $('pick').append(new Option(fx.name, fx.smiles));
+  $('pick').value = fixtures.find((f) => f.name === 'imatinib')?.smiles ?? fixtures[0].smiles;
+
+  const editor = $('editor');
+  const show = () => {
+    const diff = editor.getDiff();
+    $('out').textContent = [
+      `SMILES   ${editor.getSmiles()}`,
+      `valid    ${JSON.stringify(editor.isValid())}`,
+      `undo     ${editor.canUndo()}   redo ${editor.canRedo()}`,
+      `diff     ${JSON.stringify(diff)}`,
+    ].join('\n');
+  };
+  // flippase has no per-edit change event (parked), so the demo refreshes after interactions.
+  for (const type of ['pointerup', 'keyup', 'click', 'paste']) editor.addEventListener(type, () => setTimeout(show, 0));
+  editor.addEventListener('flippase-done', (e) => { $('result').textContent = 'flippase-done\n' + JSON.stringify(e.detail, null, 1); });
+  editor.addEventListener('flippase-cancel', () => { $('result').textContent = 'flippase-cancel'; });
+  editor.addEventListener('flippase-error', (e) => { $('result').textContent = 'flippase-error ' + JSON.stringify(e.detail); });
+  editor.addEventListener('flippase-proposal', (e) => { $('result').textContent = 'flippase-proposal ' + JSON.stringify(e.detail); show(); });
+
+  $('load').onclick = () => { editor.load($('pick').value); show(); };
+  $('send').onclick = () => {
+    let cmd;
+    try { cmd = JSON.parse($('cmd').value); } catch { $('result').textContent = 'Not valid JSON'; return; }
+    $('result').textContent = JSON.stringify(editor.dispatch(cmd), null, 1);
+    show();
+  };
+  // propose() takes a list of commands; a single command is wrapped. The editor shows it with
+  // Accept and Reject; nothing changes until the user accepts.
+  $('propose').onclick = () => {
+    let cmds;
+    try { cmds = JSON.parse($('cmd').value); } catch { $('result').textContent = 'Not valid JSON'; return; }
+    const label = 'Proposal from the demo panel';
+    $('result').textContent = JSON.stringify(editor.propose(Array.isArray(cmds) ? cmds : [cmds], { label }), null, 1);
+  };
+  // A host with RDKit would send a mapped molfile; the demo uses mapped SMILES so it can be edited by
+  // hand. The demo page (not the package) asks RDKit to write it.
+  $('mapped').onclick = () => {
+    const mb = editor.getMolblock({ atomMaps: true });
+    const mol = mb && RDKit.get_mol(mb);
+    $('cmd').value = mol ? mol.get_smiles() : '';
+    mol?.delete();
+  };
+  $('structure').onclick = () => {
+    $('result').textContent = JSON.stringify(editor.proposeStructure($('cmd').value, { label: 'Structure from the demo panel' }), null, 1);
+  };
+  $('undo').onclick = () => { editor.undo(); show(); };
+  editor.load($('pick').value);
+  show();
+</script>
+</body>
+</html>
