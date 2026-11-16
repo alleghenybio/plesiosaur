@@ -135,6 +135,58 @@ describe.each(BUILDS)('aiming a group by dragging on %s', (pkg) => {
     expect(editor.getSmiles()).toBe('CCC');
   });
 
+  it('a methyl aimed at an existing carbon closes the ring; a group that would stack is not placed', async () => {
+    const { editor } = await makeEditor(pkg);
+    editor.load('C1CCCCC1');
+    const bond = editor.getState().bonds.find((/** @type {any} */ b) => [b.a, b.b].includes('a1') && [b.a, b.b].includes('a6'));
+    editor.dispatch({ op: 'deleteBonds', bonds: [bond.id] });
+    /** @type {any[]} */
+    const sent = [];
+    /** @type {any} */
+    let ghost = null;
+    const ctx = { ...context(editor), options: { template: 'Me' }, setGhost: (/** @type {any} */ g) => (ghost = g), dispatch: (/** @type {any} */ c) => sent.push(c) };
+    const a6 = editor.peek().atoms.get('a6');
+    const drag = () => {
+      template.dragStart?.(ctx, { type: 'atom', id: 'a1' }, a6, /** @type {any} */ ({}));
+      template.dragMove?.(ctx, a6, /** @type {any} */ ({ shiftKey: false }));
+      template.dragEnd?.(ctx, a6, /** @type {any} */ ({ shiftKey: false }));
+    };
+    drag();
+    expect(sent).toEqual([{ op: 'addBond', a: 'a1', b: 'a6', order: 1 }]);
+    expect(editor.dispatch(sent[0]).ok).toBe(true);
+    expect(editor.getSmiles()).toBe('C1CCCCC1');
+    expect(editor.getState().atoms.length).toBe(6);
+    // The pointer on a carbon within reach joins it too, though the snapped end would miss it.
+    editor.undo();
+    const a5 = editor.peek().atoms.get('a5');
+    sent.length = 0;
+    template.dragStart?.(ctx, { type: 'atom', id: 'a1' }, a5, /** @type {any} */ ({}));
+    template.dragMove?.(ctx, a5, /** @type {any} */ ({ shiftKey: false }));
+    expect(ghost?.halo).toEqual({ x: a5.x, y: a5.y });
+    template.dragEnd?.(ctx, a5, /** @type {any} */ ({ shiftKey: false }));
+    expect(sent).toEqual([{ op: 'addBond', a: 'a1', b: 'a5', order: 1 }]);
+    // An atom beyond the reach is not joined: an ordinary methyl is placed toward it.
+    editor.load('CCCCCCC');
+    sent.length = 0;
+    const far = editor.peek().atoms.get('a7');
+    template.dragStart?.(ctx, { type: 'atom', id: 'a1' }, far, /** @type {any} */ ({}));
+    template.dragEnd?.(ctx, far, /** @type {any} */ ({ shiftKey: false }));
+    expect(sent[0].op).toBe('placeTemplate');
+    editor.load('C1CCCCC1');
+    editor.dispatch({ op: 'deleteBonds', bonds: [bond.id] });
+    // A hydroxyl aimed at that carbon, or an ethyl whose first atom lands on it, has nowhere to go.
+    for (const key of ['OH', 'Et']) {
+      ctx.options.template = key;
+      sent.length = 0;
+      ghost = 'unset';
+      template.dragStart?.(ctx, { type: 'atom', id: 'a1' }, a6, /** @type {any} */ ({}));
+      template.dragMove?.(ctx, a6, /** @type {any} */ ({ shiftKey: false }));
+      expect(ghost).toBeNull();
+      template.dragEnd?.(ctx, a6, /** @type {any} */ ({ shiftKey: false }));
+      expect(sent).toEqual([]);
+    }
+  });
+
   it('a drag from empty canvas is not taken (it pans)', () => {
     expect(template.dragStart?.(/** @type {any} */ ({ options: { template: 'Me' } }), null, { x: 0, y: 0 }, /** @type {any} */ ({}))).toBe(false);
   });

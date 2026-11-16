@@ -1,7 +1,7 @@
 // Toolbar and template palette markup. Buttons carry data-action; the element handles clicks.
 
-import { TEMPLATES } from '../templates.js';
-import { MAIN_ELEMENTS } from '../model/elements.js';
+import { TEMPLATES, templateName } from '../templates.js';
+import { MAIN_ELEMENTS, symbolName } from '../model/elements.js';
 
 /** @param {string} action @param {string} label @param {string} title @param {string} [cls] */
 const button = (action, label, title, cls = '') =>
@@ -11,6 +11,8 @@ const SEP = '<span class="sep" role="separator"></span>';
 const WEDGE = '<svg class="wedge-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 13.5 L14.5 3 L15 5.2 Z" fill="currentColor"/></svg>';
 const LINE = '<svg class="wedge-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 10.5 H14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>';
 const BIN = '<svg class="wedge-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5 H13 M6.5 5.5 V4 H9.5 V5.5 M4.5 5.5 L5.2 14 H10.8 L11.5 5.5 M7 8 V11.8 M9 8 V11.8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// A block eraser rubs out one thing; the bin empties the canvas.
+const ERASER = '<svg class="wedge-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.2 13 L2.6 9.4 L9.4 2.6 L13.9 7.1 L8 13 Z M5.5 6.5 L10 11 M4 13.6 H14" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GAP = '<span class="sep gap" role="separator"></span>'; // stays a short divider in the ⋯ menu
 
 /** @param {{ compact: boolean, done: boolean }} opts */
@@ -26,13 +28,13 @@ export function toolbarHTML(opts) {
     // Drawn as on structures, so they don't read as zoom buttons.
     button('tool:charge:1', '⊕', 'Raise charge: click an atom'),
     button('tool:charge:-1', '⊖', 'Lower charge: click an atom'),
-    button('tool:eraser', '⌫', 'Eraser: click an atom or bond'),
+    button('tool:eraser', ERASER, 'Eraser: click an atom or bond to delete it'),
   ];
   const history = [
     button('undo', '↶', 'Undo (Ctrl/Cmd+Z)'),
     button('redo', '↷', 'Redo (Shift+Ctrl/Cmd+Z)'),
     // An icon, not the word: "Clear" beside "Clean" is easy to misread.
-    button('clear', BIN, 'Clear all: empty the canvas (one undo brings it back)'),
+    button('clear', BIN, 'Clear all: delete the whole drawing (one undo brings it back)'),
   ];
   const arrange = opts.compact
     ? [button('clean', 'Clean', 'Clean up the layout')]
@@ -74,11 +76,10 @@ export function paletteHTML(tab, ring) {
     .join('');
   let items = '';
   if (tab === 'atoms') {
-    items = MAIN_ELEMENTS.map((el) => button(`tool:atom:${el}`, `<span class="el-${el}">${el}</span>`, `Atom ${el}`)).join('') +
-      button('menu:rare', 'More ▾', 'More elements: Na, K, D (deuterium), Li, Ca, Mg, Zn, Pt');
+    items = MAIN_ELEMENTS.map((el) => button(`tool:atom:${el}`, `<span class="el-${el}">${el}</span>`, symbolName(el))).join('');
   } else if (tab === 'groups') {
     items = TEMPLATES.filter((t) => t.category === 'group')
-      .map((t) => button(`tool:template:${t.key}`, t.label, `Group ${t.label}`))
+      .map((t) => button(`tool:template:${t.key}`, t.label, templateName(t)))
       .join('');
   } else {
     // Ring buttons are drawings, named on hover; heterocycles follow the carbocycles.

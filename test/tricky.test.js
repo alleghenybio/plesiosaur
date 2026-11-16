@@ -415,3 +415,44 @@ describe.each(BUILDS)('2026-11-15 review fixes on %s', (pkg) => {
     expect(stacked / placed).toBeLessThan(0.005);
   }, SLOW);
 });
+
+describe.each(BUILDS)('E/Z as drawn when an edit first makes it possible, on %s', (pkg) => {
+  it('a group added to a loaded vinyl gives the drawn E/Z; undo, redo and Clean keep to it', async () => {
+    const { editor } = await makeEditor(pkg);
+    editor.load('C=CCO');
+    expect(editor.dispatch({ op: 'placeTemplate', template: 'Me', at: { atom: 'a1' } }).ok).toBe(true);
+    const made = editor.getSmiles();
+    expect(made).toMatch(/[/\\]/);
+    expect(editor.getDiff().changed).toEqual([{ bond: 'b1', stereo: [null, expect.stringMatching(/^[EZ]$/)] }]);
+    editor.undo();
+    expect(editor.getSmiles()).toBe('C=CCO');
+    editor.redo();
+    expect(editor.getSmiles()).toBe(made);
+    expect(editor.dispatch({ op: 'cleanUp' }).ok).toBe(true);
+    expect(editor.getSmiles()).toBe(made);
+  });
+
+  it('opening a ring gives its double bonds the geometry they had in the ring', async () => {
+    const { editor, raw } = await makeEditor(pkg);
+    editor.load('CCC1=CCCCC1');
+    const bond = editor.getState().bonds.find((/** @type {any} */ b) => [b.a, b.b].includes('a7') && [b.a, b.b].includes('a8'));
+    expect(editor.dispatch({ op: 'deleteBonds', bonds: [bond.id] }).ok).toBe(true);
+    // The two former ring neighbours sat on the same side of the double bond.
+    expect(editor.getSmiles()).toBe(canonical(raw, 'C/C(CC)=C\\CCC'));
+  });
+
+  it('a double bond loaded with unknown E/Z stays unknown through edits', async () => {
+    const { editor } = await makeEditor(pkg);
+    editor.load('CC=CC');
+    expect(editor.dispatch({ op: 'placeTemplate', template: 'OH', at: { atom: 'a1' } }).ok).toBe(true);
+    expect(editor.getSmiles()).not.toMatch(/[/\\]/);
+  });
+
+  it('a move or Clean alone never adds E/Z', async () => {
+    const { editor } = await makeEditor(pkg);
+    editor.load('CC#CC');
+    editor.dispatch({ op: 'setBondOrder', bond: 'b2', order: 2 });
+    editor.dispatch({ op: 'cleanUp' });
+    expect(editor.getSmiles()).not.toMatch(/[/\\]/);
+  });
+});

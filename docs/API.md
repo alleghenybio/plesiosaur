@@ -13,6 +13,8 @@ Flippase.useRDKit(RDKit);              // an initialized RDKit.js module
 
 Supported RDKit.js: `@rdkit/rdkit` 2025.3.4 and newer. The test suite runs against 2025.3.4 and 2026.9.1.
 
+Supported browsers: Safari 16, Chrome 105, Edge 105, Firefox 110, and newer.
+
 ## Attributes
 
 | Attribute | Values | Default |
@@ -91,7 +93,7 @@ A command is a plain JSON object: `{ op, ...args }`. Atoms and bonds are named b
 | `flipDoubleBond` | `bond` | E to Z or back |
 | `batch` | `commands[]` | Several commands as one undo step. Only the end result is checked. |
 
-`addAtom`, `attachAtom` and `setElement` also take an optional `isotope` (mass number).
+`addAtom`, `attachAtom` and `setElement` also take an optional `isotope` (mass number). `element` is any element symbol RDKit knows, not only the ones with a toolbar button.
 
 Template keys:
 
@@ -102,7 +104,7 @@ Template keys:
 
 1. **Checked by RDKit before it is applied.** If the result would be invalid, nothing changes.
 2. **Same state, same result.** A command applied to the same state always gives the same molecule and the same new IDs, so a command log can be replayed.
-3. **Stereo is only changed by `setBondStereo`, `invertCentre`, `flipDoubleBond` and `import`.** Any other command leaves every stereocentre and every E/Z as it was.
+3. **Stereo is only changed by `setBondStereo`, `invertCentre`, `flipDoubleBond` and `import`.** Any other command leaves every stereocentre and every E/Z as it was. One addition: when an edit first makes E/Z possible on a double bond (a group added to a vinyl, a ring opened), that bond takes the geometry as drawn. A bond loaded with unknown E/Z stays unknown, and a move or `cleanUp` never adds E/Z.
 4. **Existing atoms do not move** unless the command is a move, rotate, flip, clean-up or E/Z flip.
 
 ### Refusals

@@ -89,6 +89,10 @@ flippase is meant for structures that must not leave the user's machine.
 
 Lint rules and tests enforce all three.
 
+## Browsers
+
+Desktop Safari 16, Chrome 105, Edge 105, Firefox 110, and newer. The floor comes from CSS container queries, which the narrow-toolbar layout uses. The built file targets ES2022.
+
 ## Scope
 
 In scope: small, drug-like molecules in 2D.

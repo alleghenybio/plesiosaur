@@ -123,14 +123,11 @@ button:hover .ring-icon .knock { fill: var(--flippase-bg); }
 .popover .grip { height: 12px; margin: 0 -6px; cursor: grab; touch-action: none; display: flex; justify-content: center; align-items: center; }
 .popover .grip span { width: 28px; height: 4px; border-radius: 2px; background: var(--flippase-border); }
 .popover .grip:hover span { background: var(--flippase-muted); }
-.popover .side, .menu {
-  position: absolute; display: flex; flex-wrap: wrap; gap: 2px; width: 140px; padding: 6px;
+.menu {
+  position: absolute; z-index: 3; display: flex; flex-wrap: wrap; gap: 2px; padding: 6px;
   background: var(--flippase-surface); border: 1px solid var(--flippase-border); border-radius: 8px;
   box-shadow: 0 6px 20px rgb(0 0 0 / .12);
 }
-.popover .side { left: calc(100% + 4px); top: 0; }
-.popover .side.left { left: auto; right: calc(100% + 4px); }
-.menu { z-index: 3; }
 .menu.more-menu { width: 230px; right: 4px; top: 4px; }
 .more-menu .sep { width: 100%; height: 1px; margin: 3px 0; }
 .more-menu .sep.gap { width: 1px; height: auto; margin: 2px 6px; }

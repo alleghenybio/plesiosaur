@@ -2,7 +2,8 @@
 // RDKit reads stereo from the drawing, so an edit or a move can change it by accident: a new bond
 // opposite a wedge mirrors the centre, and dragging an atom across its neighbours does the same. After
 // any command that isn't a stereo command, each existing centre is compared with what it was. RDKit
-// says which way round every centre is; nothing here reads chemistry text.
+// says which way round every centre is; nothing here reads chemistry text. The one stereo an edit
+// may add: E/Z as drawn, on a double bond where the edit first makes E/Z possible.
 
 import { bondList, bondsOf, otherEnd } from '../model/model.js';
 import { smallestCycle } from '../model/cycles.js';
@@ -137,6 +138,27 @@ function restoreWedge(model, id, was, bridge) {
 }
 
 /**
+ * A double bond that could not be E or Z (in a ring, or with two like groups on an end) carries a
+ * meaningless 'unknown' mark from loading. When an edit first makes E/Z possible there, the bond
+ * takes the geometry as drawn, as one made in the editor does. Bonds that were already unknown
+ * stay unknown. Mutates `work`.
+ * @param {Model} base
+ * @param {Model} work
+ * @param {any} bridge
+ */
+function drawnGeometry(base, work, bridge) {
+  const now = /** @type {Set<string> | null} */ (bridge.unknownEZ(work));
+  if (!now?.size) return;
+  const was = /** @type {Set<string> | null} */ (bridge.unknownEZ(base));
+  if (!was) return;
+  for (const id of now) {
+    const before = base.bonds.get(id);
+    const bond = work.bonds.get(id);
+    if (bond && before?.order === 2 && before.stereo === 'either' && !was.has(id)) bond.stereo = 'none';
+  }
+}
+
+/**
  * Undo any stereo change `work` picked up by accident. Centres are repaired by swapping wedges; a
  * double bond can't be, since E/Z is read from the drawing, so such a change is refused. A double bond
  * with no E/Z that gains one from the new layout is marked unknown. Mutates `work`.
@@ -146,6 +168,7 @@ function restoreWedge(model, id, was, bridge) {
  */
 export function keepStereo(base, work, bridge) {
   const reposed = sameStructure(base, work);
+  if (!reposed) drawnGeometry(base, work, bridge);
   if (!reposed && ![...base.bonds.values()].some((b) => b.stereo === 'wedge' || b.stereo === 'hash')) return;
   const was = snapshot(base, bridge);
   const now = snapshot(work, bridge);

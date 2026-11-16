@@ -12,7 +12,7 @@ import { popoverHTML } from './ui/popover.js';
 import { cssToRgb, tint } from './ui/colors.js';
 import { toModel, fit, zoom, hitTest, overlaySVG, rotateHandle, popoverSpot, DEFAULT_SCALE } from './ui/view.js';
 import { bondLength } from './geometry/placement.js';
-import { atomSpec, buttonSymbol, RARE_ELEMENTS, symbolName } from './model/elements.js';
+import { atomSpec, buttonSymbol } from './model/elements.js';
 import { ringIcon } from './ui/icons.js';
 import { removedParts } from './geometry/ghosts.js';
 import { findTemplate } from './templates.js';
@@ -537,7 +537,6 @@ export class FlippaseEditor extends HTMLElement {
     for (const b of this.shadowRoot?.querySelectorAll('.bar button[data-action]') ?? []) {
       const action = /** @type {string} */ (b.getAttribute('data-action'));
       if (action.startsWith('tool:')) b.setAttribute('aria-pressed', String(action === `tool:${this.toolKey}`));
-      if (action === 'menu:rare') b.setAttribute('aria-pressed', String(RARE_ELEMENTS.some((el) => this.toolKey === `atom:${el}`)));
       if (action === 'toggle:diff') b.setAttribute('aria-pressed', String(this.showDiff));
       if (action === 'toggle:labels') b.setAttribute('aria-pressed', String(this.stereoLabels));
       if (action === 'toggle:smiles') b.setAttribute('aria-pressed', String(this.showSmiles));
@@ -636,38 +635,6 @@ export class FlippaseEditor extends HTMLElement {
     pop.style.top = `${spot.y}px`;
   }
 
-  /** @internal Show or hide the popover's rare-element panel, on whichever side has room. */
-  togglePopoverSide() {
-    const pop = this.$('.layer .popover');
-    const side = /** @type {HTMLElement | null} */ (pop?.querySelector('.side') ?? null);
-    if (!pop || !side) return;
-    side.hidden = !side.hidden;
-    pop.querySelector('[data-action="pop:more"]')?.setAttribute('aria-expanded', String(!side.hidden));
-    side.classList.toggle('left', pop.offsetLeft + pop.offsetWidth + 4 + side.offsetWidth > this.view.w);
-  }
-
-  /** @internal The Atoms tab's menu of rarer elements, under its button. */
-  toggleRareMenu() {
-    const layer = this.$('.layer');
-    if (layer.querySelector('.menu')) return this.closeLayer();
-    const button = this.shadowRoot?.querySelector('[data-action="menu:rare"]');
-    if (!button) return undefined;
-    const box = button.getBoundingClientRect();
-    const viewport = this.$('.viewport').getBoundingClientRect();
-    const menu = document.createElement('div');
-    menu.className = 'menu';
-    menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', 'More elements');
-    menu.innerHTML = RARE_ELEMENTS.map((el) =>
-      `<button type="button" role="menuitem" data-action="tool:atom:${el}" title="Atom ${symbolName(el)}" aria-label="Atom ${symbolName(el)}"><span class="el-${el}">${el}</span></button>`,
-    ).join('');
-    layer.replaceChildren(menu);
-    this.popoverAtom = null;
-    menu.style.left = `${Math.min(Math.max(4, box.left - viewport.left), Math.max(4, viewport.width - menu.offsetWidth - 4))}px`;
-    menu.style.top = '4px';
-    return undefined;
-  }
-
   /** @internal In a narrow editor, the toolbar buttons that don't fit its one row, behind ⋯. */
   toggleMoreMenu() {
     const layer = this.$('.layer');
@@ -725,7 +692,7 @@ export class FlippaseEditor extends HTMLElement {
         this.view = zoom(this.view, arg === 'in' ? 1.25 : 0.8);
         return this.render();
       case 'import': return this.openDialog();
-      case 'menu': return arg === 'more' ? this.toggleMoreMenu() : this.toggleRareMenu();
+      case 'menu': return this.toggleMoreMenu();
       case 'smiles':
         if (arg === 'apply') return this.applySmiles();
         if (arg === 'cancel') return this.cancelSmiles();
@@ -747,7 +714,6 @@ export class FlippaseEditor extends HTMLElement {
       case 'pop': {
         const atom = this.popoverAtom;
         if (!atom || !model?.atoms.has(atom)) return this.closeLayer();
-        if (arg === 'more') return this.togglePopoverSide();
         if (arg === 'element') return this.edit({ op: 'setElement', atom, ...atomSpec(extra) });
         if (arg === 'group') return this.edit({ op: 'placeTemplate', template: extra, at: { atom } });
         if (arg === 'attach') return this.edit({ op: 'attachAtom', to: atom, element: extra });

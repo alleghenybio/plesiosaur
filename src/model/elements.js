@@ -15,11 +15,11 @@ export function isElement(symbol) {
 }
 
 /**
- * The element buttons: the main row, and rarer elements for the side menu. Drug discovery,
- * not materials chemistry; molecules with other elements still load, display and export.
+ * The element buttons. Drug discovery, not materials chemistry: metals and counter-ions have
+ * no button, since a drawn Na or K is rarely what a salt needs. Molecules with other elements,
+ * salts included, still load, paste, display and export.
  */
-export const MAIN_ELEMENTS = ['C', 'N', 'O', 'S', 'P', 'H', 'F', 'Cl', 'Br', 'I', 'B', 'Si', 'Se'];
-export const RARE_ELEMENTS = ['Na', 'K', 'D', 'Li', 'Ca', 'Mg', 'Zn', 'Pt'];
+export const MAIN_ELEMENTS = ['C', 'N', 'O', 'S', 'P', 'H', 'D', 'F', 'Cl', 'Br', 'I', 'B', 'Si', 'Se'];
 
 /**
  * Command fields for a button symbol. D is hydrogen with mass 2; every other symbol is its element.
@@ -30,9 +30,15 @@ export function atomSpec(symbol) {
   return symbol === 'D' ? { element: 'H', isotope: 2 } : { element: symbol, isotope: 0 };
 }
 
-/** A button symbol in words, for tooltips: D isn't an element symbol, so it is spelled out. @param {string} symbol */
+/** @type {Record<string, string>} */
+const NAMES = {
+  C: 'Carbon', N: 'Nitrogen', O: 'Oxygen', S: 'Sulfur', P: 'Phosphorus', H: 'Hydrogen', D: 'Deuterium',
+  F: 'Fluorine', Cl: 'Chlorine', Br: 'Bromine', I: 'Iodine', B: 'Boron', Si: 'Silicon', Se: 'Selenium',
+};
+
+/** A button symbol's name, for tooltips: people read "Oxygen", not "O". @param {string} symbol */
 export function symbolName(symbol) {
-  return symbol === 'D' ? 'D (deuterium, hydrogen-2)' : symbol;
+  return NAMES[symbol] ?? symbol;
 }
 
 /** The button symbol for a model atom. @param {{ element: string, isotope: number }} atom */

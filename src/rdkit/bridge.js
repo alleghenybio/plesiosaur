@@ -228,6 +228,23 @@ export function createBridge(RDKit) {
     },
 
     /**
+     * The double bonds marked 'either' that could be E or Z, as RDKit sees it: written without the
+     * mark, those get cis/trans from the coordinates. Null if RDKit rejects the model.
+     * @param {Model} model
+     * @returns {Set<string> | null}
+     */
+    unknownEZ(model) {
+      const either = new Set(bondList(model).filter((b) => b.order === 2 && b.stereo === 'either').map((b) => b.id));
+      if (!either.size) return new Set();
+      const probe = build(model, { plainDoubles: either }, (mol) => JSON.parse(mol.get_json()));
+      if (!probe.ok) return null;
+      const json = /** @type {any} */ (probe.value);
+      const db = json.defaults.bond;
+      const bonds = json.molecules[0].bonds ?? [];
+      return new Set(probe.bondIds.filter((id, i) => either.has(id) && ['cis', 'trans'].includes(bonds[i]?.stereo ?? db.stereo)));
+    },
+
+    /**
      * RDKit's SVG drawing of the model. `highlight` names atoms and bonds by ID; the bridge turns them
      * into RDKit indices. Returns null if RDKit rejects the model.
      * @param {Model} model
@@ -251,19 +268,10 @@ export function createBridge(RDKit) {
       // The drawing uses the model's own wedges (useMolBlockWedging), so an 'either' mark on a
       // double bond that can't be E/Z (C=O, a ring C=C) would draw as unknown E/Z. RDKit says which can:
       // written plain, those get cis/trans from the coordinates; the rest are drawn plain.
-      const either = bondList(model).filter((b) => b.order === 2 && b.stereo === 'either').map((b) => b.id);
-      let plainDoubles;
-      if (either.length) {
-        const all = new Set(either);
-        const probe = build(model, { plainDoubles: all }, (mol) => JSON.parse(mol.get_json()));
-        if (probe.ok) {
-          const json = /** @type {any} */ (probe.value);
-          const db = json.defaults.bond;
-          const bonds = json.molecules[0].bonds ?? [];
-          const canBeEZ = new Set(probe.bondIds.filter((_, i) => ['cis', 'trans'].includes(bonds[i]?.stereo ?? db.stereo)));
-          plainDoubles = new Set(either.filter((id) => !canBeEZ.has(id)));
-        }
-      }
+      const canBeEZ = this.unknownEZ(model);
+      const plainDoubles = canBeEZ
+        ? new Set(bondList(model).filter((b) => b.order === 2 && b.stereo === 'either' && !canBeEZ.has(b.id)).map((b) => b.id))
+        : undefined;
       const r = build(model, { plainDoubles }, (mol) => String(mol.get_svg_with_highlights(JSON.stringify(opts))));
       return r.ok ? /** @type {string} */ (r.value) : null;
     },

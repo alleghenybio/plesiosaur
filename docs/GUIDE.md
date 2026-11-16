@@ -12,7 +12,7 @@ Every edit is one undo step.
 
 With **Select** active (the default), click an atom. A small panel opens beside it:
 
-- **Change to**: swap the element. **More** opens the rarer elements.
+- **Change to**: swap the element. Hover a button for its name.
 - **Add**: attach a common group (Me, Et, F, Cl, Br, OH, OMe, NH₂, CF₃, CN).
 - **Charge**: raise or lower the charge by one.
 - **Delete**: remove the atom.
@@ -93,7 +93,7 @@ A click on a bond with no stereocentre, or on a double bond that cannot have E/Z
 
 **Stereo only changes when you use the Stereo tool.** Moving an atom, rotating or flipping part of the molecule, adding a group next to a stereocentre, or pressing Clean leaves every centre and every E/Z as it was. A move that would switch a double bond between E and Z is refused.
 
-A double bond with unknown E/Z is drawn with a wavy bond beside it.
+A double bond with unknown E/Z is drawn with a wavy bond beside it. That only happens for a molecule that was loaded or pasted without E/Z on that bond. A double bond you make in the editor, or one that gains E/Z from your edit (a group added to a vinyl, a ring opened), is E or Z as drawn.
 
 ## When an edit is refused
 
@@ -129,4 +129,4 @@ A script or an AI agent can suggest a change instead of making it. The canvas sh
 - 2D only. A 3D molfile is read as its flat projection.
 - Up to 999 atoms.
 - Molecules with racemic or relative stereo markings, dative bonds or query features are not loaded. Nothing is dropped silently: the load is refused.
-- Element buttons cover C, N, O, S, P, H, F, Cl, Br, I, B, Si, Se and a few more under **More**. Molecules containing other elements still load, display and export.
+- Element buttons cover C, N, O, S, P, H, D (deuterium), F, Cl, Br, I, B, Si and Se. There are no buttons for metals or counter-ions such as Na, K, Li, Ca, Mg or Zn. To work with a salt, paste its SMILES or molfile (for example `CC(=O)[O-].[Na+]`) on the SMILES line or the canvas, or have the host load it. Molecules containing other elements load, display, edit and export as usual.

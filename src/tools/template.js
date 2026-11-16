@@ -4,8 +4,9 @@
 // aren't aimed: a drag with a ring picked pans, as on empty canvas.
 
 import { findTemplate } from '../templates.js';
-import { bondsOf, otherEnd } from '../model/model.js';
+import { bondsOf, otherEnd, bondBetween } from '../model/model.js';
 import { snapAngle } from '../geometry/snap.js';
+import { CONNECT_REACH } from './draw.js';
 
 /** @param {import('./context.js').ToolContext} ctx @param {import('./context.js').Hit} hit @param {import('./context.js').Point} pt */
 function command(ctx, hit, pt) {
@@ -17,7 +18,8 @@ function command(ctx, hit, pt) {
 }
 
 /**
- * The command for a drag from `from` toward `pt`: the template aimed along the snapped direction.
+ * The command and ghost for a drag from `from` toward `pt`: the template aimed along the snapped
+ * direction. The command is null when the group has no clear place there.
  * @param {import('./context.js').ToolContext} ctx @param {string} from @param {import('./context.js').Point} pt @param {boolean} free
  */
 function aimed(ctx, from, pt, free) {
@@ -30,7 +32,31 @@ function aimed(ctx, from, pt, free) {
   const raw = Math.atan2(pt.y - a.y, pt.x - a.x);
   const angle = free ? raw : snapAngle(raw, existing);
   const degrees = Math.round(((angle * 180) / Math.PI) * 1e6) / 1e6;
-  return { op: 'placeTemplate', template: ctx.options.template, at: { atom: from, angle: degrees } };
+  const cmd = { op: 'placeTemplate', template: ctx.options.template, at: { atom: from, angle: degrees } };
+  const placed = ctx.preview(cmd);
+  if (!placed) return { cmd, ghost: null };
+  // A one-atom group bonds to a nearby atom of its own element, closing a ring as a drawn bond
+  // does: the atom under the pointer if it is within reach, or the one its snapped end lands on.
+  // A new atom on top of an existing one is never what the drawing means, so anything else that
+  // would stack is not placed.
+  const length = ctx.bondLength();
+  const added = [...placed.atoms.values()].filter((n) => !model.atoms.has(n.id));
+  const under = (/** @type {{ x: number, y: number }} */ p) => ctx.atomNear(p, 0.35 * length);
+  const only = added.length === 1 ? added[0] : null;
+  const drawn = only && [...placed.bonds.values()].find((b) => otherEnd(b, from) === only.id);
+  const joins = (/** @type {string | null} */ id) => {
+    const t = id ? model.atoms.get(id) : undefined;
+    const same = t && only && t.element === only.element && t.isotope === only.isotope && t.charge === only.charge;
+    return same && drawn && t.id !== from && !bondBetween(model, from, t.id) ? t : null;
+  };
+  const pointed = joins(under(pt));
+  const reached = pointed && Math.hypot(pointed.x - a.x, pointed.y - a.y) <= CONNECT_REACH * length ? pointed : null;
+  if (!reached && !added.some((n) => under(n))) return { cmd, ghost: { model: placed } };
+  const target = reached ?? (only ? joins(under(only)) : null);
+  if (!target || !drawn) return { cmd: null, ghost: null };
+  const join = { op: 'addBond', a: from, b: target.id, order: drawn.order };
+  const joined = ctx.preview(join);
+  return { cmd: join, ghost: joined ? { model: joined, halo: { x: target.x, y: target.y } } : null };
 }
 
 /** @type {import('./context.js').Tool & { from: string | null }} */
@@ -57,13 +83,14 @@ export const template = {
   },
 
   dragMove(ctx, pt, ev) {
-    if (this.from) ctx.setGhost({ model: ctx.preview(aimed(ctx, this.from, pt, ev.shiftKey)) ?? undefined });
+    if (this.from) ctx.setGhost(aimed(ctx, this.from, pt, ev.shiftKey).ghost);
   },
 
   dragEnd(ctx, pt, ev) {
     const from = this.from;
     this.from = null;
     ctx.setGhost(null);
-    if (from) ctx.dispatch(aimed(ctx, from, pt, ev.shiftKey));
+    const cmd = from ? aimed(ctx, from, pt, ev.shiftKey).cmd : null;
+    if (cmd) ctx.dispatch(cmd);
   },
 };
