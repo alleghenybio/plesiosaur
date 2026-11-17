@@ -17,7 +17,7 @@ import { ringIcon } from './ui/icons.js';
 import { removedParts } from './geometry/ghosts.js';
 import { findTemplate } from './templates.js';
 import { TOOLS } from './tools/index.js';
-import { attachInput } from './ui/input.js';
+import { attachInput, pastedInput } from './ui/input.js';
 
 /** @type {ReturnType<typeof createBridge> | null} */
 let bridge = null;
@@ -58,7 +58,7 @@ export class FlippaseEditor extends HTMLElement {
   <div class="bar"></div>
   <div class="smiles" hidden>
     <label><span>SMILES</span><input type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SMILES" placeholder="Type or paste a SMILES, then press Enter"></label>
-    <button type="button" class="primary" data-action="smiles:apply" title="Replace the drawing with this SMILES (undoable)" hidden>Apply</button>
+    <button type="button" class="primary" data-action="smiles:apply" title="Replace the drawing with this SMILES" hidden>Apply</button>
     <button type="button" data-action="smiles:cancel" title="Back to the drawing's SMILES" hidden>Cancel</button>
     <button type="button" data-action="smiles:copy" title="Copy SMILES (Ctrl/Cmd+C on the canvas)">Copy</button>
     <button type="button" data-action="import" title="Paste a SMILES or molfile (Ctrl/Cmd+V on the canvas)">Paste</button>
@@ -509,7 +509,7 @@ export class FlippaseEditor extends HTMLElement {
     if (before && after) parts.push(`<span>MW ${before.mw.toFixed(2)} → ${after.mw.toFixed(2)}</span>`);
     bar.innerHTML = `<span class="title"></span><span class="summary">${parts.join(' · ')}</span>` +
       '<button type="button" data-action="proposal:reject" title="Discard the proposal (Esc)">Reject</button>' +
-      '<button type="button" class="primary" data-action="proposal:accept" title="Apply it as one undoable step">Accept</button>';
+      '<button type="button" class="primary" data-action="proposal:accept" title="Apply the proposal">Accept</button>';
     /** @type {HTMLElement} */ (bar.querySelector('.title')).textContent = p.label || 'Proposed change';
   }
 
@@ -658,7 +658,7 @@ export class FlippaseEditor extends HTMLElement {
     const layer = this.$('.layer');
     this.popoverAtom = null;
     layer.innerHTML = `<div class="dialog" role="dialog" aria-label="Paste a structure"><textarea aria-label="SMILES or molfile" placeholder="SMILES or molfile"></textarea>
-<div class="row"><span class="hint">Replaces the drawing (undoable).</span><button type="button" data-action="close">Cancel</button><button type="button" class="primary" data-action="dialog:import">Use it</button></div></div>`;
+<div class="row"><span class="hint">Replaces the current drawing.</span><button type="button" data-action="close">Cancel</button><button type="button" class="primary" data-action="dialog:import">Apply</button></div></div>`;
     /** @type {HTMLElement} */ (layer.querySelector('textarea')).focus();
   }
 
@@ -728,7 +728,7 @@ export class FlippaseEditor extends HTMLElement {
   /** @internal */
   submitDialog(/** @type {string} */ kind) {
     const field = /** @type {HTMLTextAreaElement | null} */ (this.$('.layer').querySelector('textarea'));
-    const value = field?.value.trim() ?? '';
+    const value = pastedInput(field?.value);
     if (kind === 'import' && value && this.edit({ op: 'import', input: value })) this.fitView();
     this.focus();
   }

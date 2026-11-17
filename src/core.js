@@ -87,8 +87,10 @@ export function createCore(bridge) {
       }
       model = work;
       // An import replaces the whole molecule, so Diff starts over from it; undo restores the old
-      // baseline. Atom IDs don't carry across an import, so a diff across it means nothing.
-      const baseline = /** @type {any} */ (cmd).op === 'import' ? { before: parent, after: toState(model) } : undefined;
+      // baseline. Atom IDs don't carry across an import, so a diff across it means nothing. An edit
+      // that empties the canvas (Clear) is a fresh start too: ghosts of the old molecule only clutter it.
+      const startsOver = /** @type {any} */ (cmd).op === 'import' || model.atoms.size === 0;
+      const baseline = startsOver ? { before: parent, after: toState(model) } : undefined;
       if (baseline) parent = baseline.after;
       history.push({ command: JSON.parse(JSON.stringify(cmd)), change, baseline });
       const created = { atoms: /** @type {string[]} */ ([]), bonds: /** @type {string[]} */ ([]) };
@@ -138,7 +140,7 @@ export function createCore(bridge) {
       return read.data.wedgesDropped ? { ok: true, warnings: ['wedges-dropped'] } : { ok: true };
     },
 
-    /** Empty the canvas as one undoable step. */
+    /** Empty the canvas as one undoable step. Diff starts over from the empty canvas. */
     clear() {
       return this.dispatch({ op: 'deleteAtoms', atoms: atomList(model).map((a) => a.id) });
     },

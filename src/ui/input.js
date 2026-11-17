@@ -5,6 +5,15 @@ import { zoom } from './view.js';
 
 const DRAG_THRESHOLD = 4; // px before a press becomes a drag
 
+/**
+ * Pasted text to import, or null if it's blank. Not trimmed: a molfile's first line (its title)
+ * may be empty, as in every molfile RDKit writes. RDKit ignores space around a SMILES.
+ * @param {string | null | undefined} text
+ */
+export function pastedInput(text) {
+  return text && text.trim() ? text : null;
+}
+
 /** @param {import('../element.js').FlippaseEditor} el */
 export function attachInput(el) {
   const root = /** @type {ShadowRoot} */ (el.shadowRoot);
@@ -155,7 +164,7 @@ export function attachInput(el) {
   el.addEventListener('paste', (e) => {
     if (!el.core || el.hasAttribute('readonly') || root.querySelector('.layer .dialog')) return;
     if (e.composedPath()[0] instanceof HTMLInputElement) return; // into the SMILES line: plain text, applied on Enter
-    const text = e.clipboardData?.getData('text')?.trim();
+    const text = pastedInput(e.clipboardData?.getData('text'));
     if (!text) return;
     e.preventDefault();
     e.stopPropagation();

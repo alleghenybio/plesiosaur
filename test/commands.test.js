@@ -215,4 +215,26 @@ describe.each(BUILDS)('an import starts the diff over, undoably on %s', (pkg) =>
     editor.load('CCN'); // a host load still resets everything
     expect(editor.getDiff()).toEqual(empty);
   });
+
+  it('an edit that empties the canvas starts the diff over; undo brings the comparison back', async () => {
+    const { editor } = await makeEditor(pkg);
+    const empty = { added: { atoms: [], bonds: [] }, removed: { atoms: [], bonds: [] }, changed: [] };
+    editor.load('CCO');
+    editor.dispatch({ op: 'setElement', atom: 'a3', element: 'N' });
+    expect(editor.clear().ok).toBe(true);
+    expect(editor.getDiff()).toEqual(empty); // no ghosts of CCN on the empty canvas
+    editor.dispatch({ op: 'addAtom', element: 'C', x: 0, y: 0 });
+    expect(editor.getDiff().added.atoms).toHaveLength(1);
+    editor.undo();
+    editor.undo(); // the clear: CCN again, compared with CCO as loaded
+    expect(editor.getDiff().changed).toEqual([{ atom: 'a3', element: ['O', 'N'] }]);
+    editor.redo();
+    expect(editor.getDiff()).toEqual(empty);
+    editor.undo();
+    // Erasing the last atom by hand is the same fresh start.
+    expect(editor.dispatch({ op: 'deleteAtoms', atoms: ['a1', 'a2'] }).ok).toBe(true);
+    expect(editor.getDiff().removed.atoms).toEqual(['a1', 'a2']);
+    expect(editor.dispatch({ op: 'deleteAtoms', atoms: ['a3'] }).ok).toBe(true);
+    expect(editor.getDiff()).toEqual(empty);
+  });
 });

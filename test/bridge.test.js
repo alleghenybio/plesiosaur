@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { BUILDS, makeEditor, canonical, FIXTURES, countedRDKit } from './helpers.js';
 import { missingRDKit } from '../src/rdkit/required.js';
 import { readWedges } from '../src/rdkit/wedges.js';
+import { pastedInput } from '../src/ui/input.js';
 
 describe.each(BUILDS)('RDKit bridge on %s', (pkg) => {
   it('round-trips every fixture: load → getSmiles() equals RDKit canonical SMILES, stereo included', async () => {
@@ -48,6 +49,39 @@ describe.each(BUILDS)('RDKit bridge on %s', (pkg) => {
       expect(editor.load(mb).ok).toBe(true);
       expect(editor.getSmiles()).toBe(smiles);
     }
+    expect(live()).toBe(0);
+  });
+
+  it('a molfile with every H written out reads like the same SMILES: H atoms dropped, stereo and D kept', async () => {
+    const { editor, raw, live } = await makeEditor(pkg);
+    // Alanine with a CD3 group and every other hydrogen as an atom, laid out in 2D, as PubChem writes it.
+    const smiles = '[H]OC(=O)[C@@]([H])(N([H])[H])C([2H])([2H])[2H]';
+    const seed = raw.get_mol(smiles, JSON.stringify({ removeHs: false }));
+    seed.set_new_coords(false);
+    const mb = seed.get_molblock();
+    const written = JSON.parse(seed.get_json()).molecules[0].atoms.length;
+    seed.delete();
+    expect(written).toBe(13);
+    const hydrogens = () => editor.getState().atoms.filter((a) => a.element === 'H');
+    for (const read of [() => editor.load(mb), () => editor.dispatch({ op: 'import', input: mb })]) {
+      expect(read().ok).toBe(true);
+      expect(editor.getSmiles()).toBe(canonical(raw, smiles));
+      expect(hydrogens().map((a) => a.isotope)).toEqual([2, 2, 2]);
+    }
+    expect(live()).toBe(0);
+  });
+
+  it('pasted text is not trimmed, so a molfile whose title line is blank still reads', async () => {
+    const { editor, raw, live } = await makeEditor(pkg);
+    const seed = raw.get_mol('CC(=O)Oc1ccccc1C(=O)O');
+    const mb = seed.get_molblock();
+    seed.delete();
+    expect(mb.startsWith('\n')).toBe(true); // RDKit leaves the title line empty
+    expect(pastedInput(`${mb}\n`)).toBe(`${mb}\n`);
+    expect(editor.dispatch({ op: 'import', input: `${mb}\n` }).ok).toBe(true);
+    expect(editor.getSmiles()).toBe(canonical(raw, 'CC(=O)Oc1ccccc1C(=O)O'));
+    expect(editor.dispatch({ op: 'import', input: '  CCO \n' }).ok).toBe(true);
+    expect(pastedInput(' \n ')).toBeNull();
     expect(live()).toBe(0);
   });
 

@@ -34,7 +34,7 @@ Geometry               src/geometry/           where new atoms go, snapping, rin
 
 - **RDKit is the only chemistry reader.** flippase never interprets SMILES or molfile text itself. It writes a molfile from its model and lets RDKit read it. The single exception is `src/rdkit/wedges.js`, which copies wedge codes and atom-map numbers out of a molfile RDKit has just written.
 - **Every change goes through `dispatch`**, or through `load()`, which resets everything. Tools and UI never touch the model.
-- **The model is chemistry-naive.** It stores what was drawn: elements, charges, Kekulé bond orders, coordinates and wedge marks. Implicit hydrogens, aromaticity and stereo perception are RDKit's.
+- **The model is chemistry-naive.** It stores what was drawn: elements, charges, Kekulé bond orders, coordinates and wedge marks. Implicit hydrogens, aromaticity and stereo perception are RDKit's. Input is read with RDKit's hydrogen removal, so H atoms reach the model only when RDKit keeps them (isotopes, some stereo) or the user draws them.
 - **IDs are stable.** `a1`, `b1` and so on come from a counter that never rewinds. Undoing a delete restores the original ID.
 - **Every RDKit object is freed** in a `finally` block. They live in WASM memory and would otherwise leak.
 - **No network, no storage, no `console` output.** Lint rules and `test/privacy.test.js` enforce it.

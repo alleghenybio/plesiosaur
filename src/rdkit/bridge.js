@@ -6,6 +6,9 @@ import { atomList, bondList } from '../model/model.js';
 import { readMol, readMolMapped } from './read.js';
 
 const REBUILD = JSON.stringify({ removeHs: false });
+// Input: RDKit drops the H atoms it can imply, as it already does for SMILES, so a molfile with
+// every H written out (PubChem's) reads like the same molecule as SMILES. Isotopes such as D stay.
+const READ_INPUT = JSON.stringify({ removeHs: true });
 
 /**
  * @typedef {import('../model/model.js').Model} Model
@@ -78,7 +81,7 @@ export function createBridge(RDKit) {
     read(input, opts = {}) {
       const empty = { atoms: [], bonds: [], wedgesDropped: false };
       if (input.trim() === '') return { ok: true, data: empty, smiles: '' };
-      const result = withMol(input, undefined, (mol) => {
+      const result = withMol(input, READ_INPUT, (mol) => {
         const smiles = String(mol.get_smiles());
         if (smiles === '') return { read: /** @type {const} */ ({ ok: true, data: empty }), smiles };
         const given = mol.has_coords() ? readMol(mol, { inputWedges: true }) : null;

@@ -30,7 +30,7 @@ No attribute takes a structure. Molecules go in through `load()`, which keeps th
 
 | Method | Returns | Notes |
 | --- | --- | --- |
-| `load(input)` | `{ ok, error? }` | SMILES or molfile, detected automatically. Resets the molecule, the undo history and the diff baseline. Refuses input RDKit rejects. |
+| `load(input)` | `{ ok, error? }` | SMILES or molfile, detected automatically. Hydrogens RDKit can infer are not kept as atoms, so a molfile with every H written out reads like the same SMILES; deuterium and other isotopes stay. Resets the molecule, the undo history and the diff baseline. Refuses input RDKit rejects. |
 | `getSmiles()` | string or `null` | Canonical isomeric SMILES from RDKit. |
 | `getMolblock(opts?)` | string or `null` | V2000 molfile with the user's coordinates. `{ atomMaps: true }` writes each atom's ID number as its atom-map number. |
 | `isValid()` | `{ valid, message?, atom? }` | |
@@ -39,7 +39,7 @@ No attribute takes a structure. Molecules go in through `load()`, which keeps th
 | `dispatch(command)` | `{ ok, error?, fixes?, created? }` | Applies one [command](#commands). `created` lists the IDs of new atoms and bonds. |
 | `undo()`, `redo()` | boolean | |
 | `canUndo()`, `canRedo()` | boolean | |
-| `clear()` | like `dispatch` | Empties the canvas as one undoable step. |
+| `clear()` | like `dispatch` | Empties the canvas as one undoable step. The empty canvas becomes the diff baseline. |
 | `propose(commands, { label })` | `{ ok, error?, diff? }` | Previews commands without applying them. See [Proposals](#proposals). |
 | `proposeStructure(molblock, { label })` | `{ ok, error?, diff? }` | Previews a whole molecule matched by atom-map number. |
 | `accept()` | like `dispatch` | Applies the open proposal as one undo step. |
@@ -87,7 +87,7 @@ A command is a plain JSON object: `{ op, ...args }`. Atoms and bonds are named b
 | `rotateAtoms` | `atoms[], angle, cx?, cy?` | Degrees, counter-clockwise. An empty list means the whole molecule. |
 | `flipAtoms` | `atoms[], axis` | `horizontal` or `vertical`. Wedges are swapped so the molecule is unchanged. |
 | `cleanUp` | | RDKit lays the molecule out again, keeping its orientation |
-| `import` | `input` | Replaces the molecule with a SMILES or molfile. Undoable. Becomes the diff baseline. |
+| `import` | `input` | Replaces the molecule with a SMILES or molfile, read as `load()` reads it. Undoable. Becomes the diff baseline. |
 | `setBondStereo` | `bond, stereo, centre?` | `wedge`, `hash`, `either` (wavy or unknown E/Z) or `none`. The narrow end goes on the stereocentre. |
 | `invertCentre` | `atom` | Swaps wedge and hash at a stereocentre |
 | `flipDoubleBond` | `bond` | E to Z or back |
@@ -110,12 +110,12 @@ Template keys:
 ### Refusals
 
 ```js
-{ ok: false, error: { code, message, atom? }, fixes? }
+{ ok: false, error: { code, message, atom?, reason? }, fixes? }
 ```
 
 | `code` | Meaning |
 | --- | --- |
-| `invalid` | RDKit rejects the result. `atom` names the atom at fault when RDKit does. `fixes` may hold corrections. |
+| `invalid` | RDKit rejects the result. `atom` names the atom at fault when RDKit does. `reason` is `valence` (too many bonds at an atom), `kekulize` (no valid pattern of ring double bonds) or `other`. `fixes` may hold corrections. |
 | `bad-args`, `unknown-op`, `unknown-atom`, `unknown-bond` | The command is malformed |
 | `not-stereo` | A stereo command aimed at something that has no stereo |
 | `stereo-change` | A move that would switch a double bond between E and Z |
@@ -140,6 +140,8 @@ Each entry in `fixes` is `{ label, command }`. The command is a `batch` of your 
 Each `changed` entry gives `[before, after]`. Atom entries can carry `element`, `charge`, `isotope`, `radicals` and `stereo` (R or S). Bond entries can carry `order` and `stereo` (E or Z). A `null` stereo value means none.
 
 Atoms are compared by ID, so a symmetric molecule never highlights the wrong side. Coordinates are not compared.
+
+The baseline is the molecule from the last `load()` or `import`. Any command that leaves the canvas empty (`clear()`, or deleting the last atoms) makes the empty canvas the baseline, so what is drawn next shows as added. Undo restores the previous baseline along with the molecule.
 
 ## Proposals
 

@@ -32,7 +32,7 @@ Click a bond to cycle it: single, double, triple, single.
 | ⊕ and ⊖ | Click an atom to raise or lower its charge. |
 | Eraser | Click an atom or bond to delete it. |
 | Undo, Redo | One step at a time, up to 200 steps. |
-| Clear all (bin icon) | Empties the canvas. One undo brings everything back. |
+| Clear all (bin icon) | Empties the canvas for a fresh start, Diff included. One undo brings everything back. |
 | Clean | RDKit tidies the layout. The molecule keeps its orientation. |
 | Rotate | Turns the selection, or the whole molecule, by 15°. |
 | Flip | Mirrors the selection, or the whole molecule. The molecule stays the same: wedges are swapped to match. |
@@ -68,7 +68,7 @@ Under the toolbar are three tabs:
 | Ctrl/Cmd+Z | Undo |
 | Shift+Ctrl/Cmd+Z, or Ctrl/Cmd+Y | Redo |
 | Ctrl/Cmd+C | Copies the SMILES |
-| Ctrl/Cmd+V | Pastes a SMILES or molfile, replacing the drawing (undoable) |
+| Ctrl/Cmd+V | Pastes a SMILES or molfile in place of the drawing; Undo brings the old one back |
 | Escape | Closes the open panel, drops the selection, or rejects an open proposal |
 
 There are no letter shortcuts for elements, charges or bond orders. Those edits always come from a click.
@@ -78,7 +78,7 @@ There are no letter shortcuts for elements, charges or bond orders. Those edits 
 The line under the toolbar shows the canonical SMILES and follows every edit.
 
 - **Copy** copies it.
-- **Paste** opens a box for a SMILES or molfile.
+- **Paste** opens a box for a SMILES or molfile; **Apply** puts it in place of the drawing.
 - Type or edit the text and press Enter (or **Apply**) to replace the drawing. Nothing changes until you do. **Cancel** or Escape drops what you typed.
 
 ## Stereochemistry
@@ -109,7 +109,7 @@ The editor does not judge whether a molecule is sensible, stable or synthesizabl
 
 ## Diff
 
-**Diff** compares the drawing with the molecule as it was loaded or last pasted:
+**Diff** compares the drawing with the molecule as it was loaded or last pasted, or with the empty canvas after Clear all:
 
 - added atoms and bonds in blue
 - changed ones in orange (element, charge, bond order, stereo)
@@ -127,6 +127,7 @@ A script or an AI agent can suggest a change instead of making it. The canvas sh
 ## Limits
 
 - 2D only. A 3D molfile is read as its flat projection.
+- Hydrogens in pasted or loaded structures are not drawn when RDKit can work them out, so a molfile with every H written out (as PubChem's are) looks like the same molecule pasted as SMILES. Deuterium stays, and so do hydrogens you draw yourself.
 - Up to 999 atoms.
 - Molecules with racemic or relative stereo markings, dative bonds or query features are not loaded. Nothing is dropped silently: the load is refused.
 - Element buttons cover C, N, O, S, P, H, D (deuterium), F, Cl, Br, I, B, Si and Se. There are no buttons for metals or counter-ions such as Na, K, Li, Ca, Mg or Zn. To work with a salt, paste its SMILES or molfile (for example `CC(=O)[O-].[Na+]`) on the SMILES line or the canvas, or have the host load it. Molecules containing other elements load, display, edit and export as usual.
