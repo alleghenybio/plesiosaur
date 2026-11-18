@@ -34,7 +34,7 @@ export function toolbarHTML(opts) {
     button('undo', '↶', 'Undo (Ctrl/Cmd+Z)'),
     button('redo', '↷', 'Redo (Shift+Ctrl/Cmd+Z)'),
     // An icon, not the word: "Clear" beside "Clean" is easy to misread.
-    button('clear', BIN, 'Clear all: delete the whole drawing (one undo brings it back)'),
+    button('clear', BIN, 'Clear all: empty the canvas'),
   ];
   const arrange = opts.compact
     ? [button('clean', 'Clean', 'Clean up the layout')]

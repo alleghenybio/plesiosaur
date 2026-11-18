@@ -13,7 +13,7 @@ Flippase.useRDKit(RDKit);              // an initialized RDKit.js module
 
 Supported RDKit.js: `@rdkit/rdkit` 2025.3.4 and newer. The test suite runs against 2025.3.4 and 2026.9.1.
 
-Supported browsers: Safari 16, Chrome 105, Edge 105, Firefox 110, and newer.
+Supported browsers: desktop Safari 16, Chrome 105 and Edge 105, and newer. Firefox and phones are not tested.
 
 ## Attributes
 

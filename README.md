@@ -91,7 +91,7 @@ Lint rules and tests enforce all three.
 
 ## Browsers
 
-Desktop Safari 16, Chrome 105, Edge 105, Firefox 110, and newer. The floor comes from CSS container queries, which the narrow-toolbar layout uses. The built file targets ES2022.
+Desktop Safari 16, Chrome 105 and Edge 105, and newer. Firefox and phones are not tested. The floor comes from CSS container queries, which the narrow-toolbar layout uses. The built file targets ES2022.
 
 ## Scope
 
