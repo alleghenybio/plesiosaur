@@ -77,7 +77,7 @@ editor.propose([{ op: 'setElement', atom: 'a3', element: 'N' }], { label: 'Try a
 | --- | --- |
 | [docs/GUIDE.md](docs/GUIDE.md) | Using the editor: tools, keys, stereo, diff, what gets refused and why |
 | [docs/API.md](docs/API.md) | Attributes, methods, events, every command, theming, driving it from an agent |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised, for contributors |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised |
 
 ## Privacy
 
@@ -110,6 +110,10 @@ npm run check       # all of the above
 ```
 
 The source is plain JavaScript with JSDoc types. Only `src/rdkit/` calls RDKit.js, and every change to the molecule goes through one `dispatch` function in `src/core.js`.
+
+## Contributing
+
+flippase is open source but not open to contributions: the repository does not take issues or pull requests. You are welcome to fork it and change it under the license.
 
 ## License
 
