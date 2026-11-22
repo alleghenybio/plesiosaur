@@ -1,10 +1,12 @@
 // attachAtom { to, element, order = 1, x?, y?, isotope? }: a new atom bonded to `to`. Without x and y it goes in
-// the emptiest direction, turned a little if that would put it on top of an existing atom; with
-// them (a drawn bond, after snapping) it goes exactly there.
+// the emptiest direction, turned if the new bond would cross another or the atom land close to
+// one; with them (a drawn bond, after snapping) it goes exactly there.
 
 import { addAtomTo, addBondTo } from '../model/model.js';
 import { bondLength, directionsToTry, clearest } from '../geometry/placement.js';
 import { atomArg, elementArg, isotopeArg, orderArg, numberArg } from './args.js';
+
+/** @typedef {{ x: number, y: number }} Point */
 
 /** @param {import('../model/model.js').Model} model @param {any} cmd */
 export function apply(model, cmd) {
@@ -21,7 +23,7 @@ export function apply(model, cmd) {
     const length = bondLength(model);
     const spots = directionsToTry(model, to.id, length).map((angle) => {
       const point = { x: to.x + length * Math.cos(angle), y: to.y + length * Math.sin(angle) };
-      return { points: [point], value: point };
+      return { points: [point], bonds: /** @type {Array<[Point, Point]>} */ ([[to, point]]), value: point };
     });
     ({ x, y } = clearest(model, spots, length, new Set([to.id])));
   }

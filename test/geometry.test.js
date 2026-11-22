@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { snapAngle, chainPoints } from '../src/geometry/snap.js';
-import { toScreen, toModel, zoom, fit, hitTest, popoverSpot, overlaySVG, hatch } from '../src/ui/view.js';
+import { toScreen, toModel, zoom, fit, hitTest, popoverSpot, overlaySVG, hatch, onResize } from '../src/ui/view.js';
 import { createModel, addAtomTo, addBondTo } from '../src/model/model.js';
 import { fitTransform, removedParts } from '../src/geometry/ghosts.js';
 import { BUILDS, makeEditor } from './helpers.js';
@@ -44,6 +44,17 @@ describe('viewport', () => {
     const after = toModel(zoom(v, 2, at), at);
     expect(after.x).toBeCloseTo(before.x);
     expect(after.y).toBeCloseTo(before.y);
+  });
+
+  it('waits while hidden and redraws a drawing that went stale meanwhile', () => {
+    const shown = { w: 400, h: 300, needsFit: false, drawn: true, stale: false };
+    expect(onResize({ ...shown, w: 0, h: 0, stale: true })).toBe('wait');
+    expect(onResize({ ...shown, h: 0 })).toBe('wait');
+    // Theme changed or molecule edited while hidden: draw again, not just reposition the old SVG.
+    expect(onResize({ ...shown, stale: true })).toBe('render');
+    expect(onResize(shown)).toBe('place');
+    expect(onResize({ ...shown, drawn: false })).toBe('render');
+    expect(onResize({ ...shown, needsFit: true, stale: true })).toBe('fit');
   });
 
   it('fits the molecule and centres it', () => {

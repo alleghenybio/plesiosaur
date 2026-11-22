@@ -75,14 +75,14 @@ A command is a plain JSON object: `{ op, ...args }`. Atoms and bonds are named b
 | `op` | Arguments | What it does |
 | --- | --- | --- |
 | `addAtom` | `element, x, y` | A free-standing atom |
-| `attachAtom` | `to, element, order?, x?, y?` | A new atom bonded to `to`. Without `x` and `y` it goes in the emptiest direction. |
+| `attachAtom` | `to, element, order?, x?, y?` | A new atom bonded to `to`. Without `x` and `y` it goes in the emptiest direction where its bond crosses no other and it crowds no atom, or the least crowded one if none is clear. |
 | `addBond` | `a, b, order?` | A bond between two existing atoms |
 | `setElement` | `atom, element` | |
 | `setCharge` | `atom, charge` | Integer from -15 to 15 |
 | `setBondOrder` | `bond, order` | 1, 2 or 3 |
 | `deleteAtoms` | `atoms[]` | Also removes their bonds |
 | `deleteBonds` | `bonds[]` | The atoms stay |
-| `placeTemplate` | `template, at` | A group or ring. `at` is `{ atom }`, `{ bond }` (rings only: fuse) or `{ x, y }`. `{ atom, angle }` aims it, in degrees. |
+| `placeTemplate` | `template, at` | A group or ring. `at` is `{ atom }`, `{ bond }` (rings only: fuse) or `{ x, y }`. On `{ atom }` it goes where `attachAtom` would put an atom, with a group turned over if that avoids a crossing. `{ atom, angle }` aims it, in degrees. |
 | `moveAtoms` | `atoms[], dx, dy` | |
 | `rotateAtoms` | `atoms[], angle, cx?, cy?` | Degrees, counter-clockwise. An empty list means the whole molecule. |
 | `flipAtoms` | `atoms[], axis` | `horizontal` or `vertical`. Wedges are swapped so the molecule is unchanged. |

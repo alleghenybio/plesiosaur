@@ -2,8 +2,8 @@
 //   at { x, y }  free, centred on the point
 //   at { atom }  groups join through `*` with that bond's order; rings join by a new single bond.
 //                Optional `angle` (degrees, counter-clockwise from +x) aims the new bond; without
-//                it the emptiest direction is used, turned a little if the new atoms would
-//                otherwise land on top of existing ones
+//                it the emptiest direction is used, turned (and a group turned over) if a new
+//                bond would cross an old one or a new atom land close to an old one
 //   at { bond }  rings fuse onto the bond, on the emptier side
 // Templates are read by RDKit (bridge.template); aromatic rings get their double bonds from RDKit too.
 
@@ -73,13 +73,18 @@ function placeGroup(model, data, star, at) {
   };
   const skip = new Set([target.id]);
   const members = data.atoms.filter((_, i) => i !== star);
+  /** New bonds of a placement: the join to the target and the group's own bonds. @param {(p: Point) => Point} t */
+  const groupBonds = (t) => data.bonds.map((b) => /** @type {[Point, Point]} */ ([
+    b.a === star ? target : t(data.atoms[b.a]),
+    b.b === star ? target : t(data.atoms[b.b]),
+  ]));
   const score = (/** @type {(p: Point) => Point} */ t) => members.reduce((sum, p) => sum + crowding(model, t(p).x, t(p).y, skip), 0);
   // Each direction, with the group turned whichever way round is less crowded first.
   const options = aims(model, target.id, length, at).flatMap((angle) => {
     const plain = transform(angle, 1);
     const mirrored = transform(angle, -1);
     const ordered = score(mirrored) < score(plain) - 1e-9 ? [mirrored, plain] : [plain, mirrored];
-    return ordered.map((place) => ({ points: members.map(place), value: place }));
+    return ordered.map((place) => ({ points: members.map(place), bonds: groupBonds(place), value: place }));
   });
   const ids = addRecords(model, data, clearest(model, options, length, skip), star);
   addBondTo(model, target.id, /** @type {string} */ (ids[attach]), starBond.order);
@@ -117,7 +122,10 @@ function placeRing(model, data, at, bridge) {
     const options = aims(model, target.id, length, at).map((angle) => {
       const centre = { x: target.x + (length + r) * Math.cos(angle), y: target.y + (length + r) * Math.sin(angle) };
       const points = polygon(n, centre, length, angle + Math.PI);
-      return { points, value: points };
+      /** @type {Array<[Point, Point]>} */
+      const bonds = points.map((p, k) => [p, points[(k + 1) % n]]);
+      bonds.push([target, points[0]]);
+      return { points, bonds, value: points };
     });
     vertices = clearest(model, options, length, new Set([target.id]));
     joinTo = target.id;

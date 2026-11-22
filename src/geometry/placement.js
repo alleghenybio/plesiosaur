@@ -109,11 +109,15 @@ function emptiest(model, atom, candidates, length) {
 
 /** A new atom closer than this (in bond lengths) to an existing one counts as on top of it. */
 const OVERLAP = 0.4;
+/** A placement is clear when no new atom comes closer than this (in bond lengths) to an existing one. */
+const NEAR = 0.6;
+
+/** @typedef {{ x: number, y: number }} Point */
 
 /**
  * The closest any of `points` comes to an existing atom.
  * @param {import('../model/model.js').Model} model
- * @param {Array<{ x: number, y: number }>} points
+ * @param {Point[]} points
  * @param {Set<string>} [skip]
  */
 export function clearance(model, points, skip) {
@@ -126,9 +130,35 @@ export function clearance(model, points, skip) {
 }
 
 /**
+ * How many times the new bonds cross existing ones. Bonds that share an atom in `skip` (the atom
+ * the new part joins) meet there and don't count.
+ * @param {import('../model/model.js').Model} model
+ * @param {Array<[Point, Point]>} segments
+ * @param {Set<string>} [skip]
+ */
+export function crossings(model, segments, skip) {
+  let count = 0;
+  for (const b of model.bonds.values()) {
+    if (skip?.has(b.a) || skip?.has(b.b)) continue;
+    const p = model.atoms.get(b.a);
+    const q = model.atoms.get(b.b);
+    if (!p || !q) continue;
+    for (const [r, t] of segments) if (cross(p, q, r, t)) count++;
+  }
+  return count;
+}
+
+/** Whether segments pq and rt cross at a point inside both. @param {Point} p @param {Point} q @param {Point} r @param {Point} t */
+function cross(p, q, r, t) {
+  const side = (/** @type {Point} */ a, /** @type {Point} */ b, /** @type {Point} */ c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  return side(p, q, r) * side(p, q, t) < -1e-9 && side(r, t, p) * side(r, t, q) < -1e-9;
+}
+
+/**
  * Directions to try for a new bond from `atomId` when the user hasn't aimed it, best first: the
- * free direction, the other 120° side of a single neighbour, then 30° and 60° to either side. A
- * click-placed atom or group takes the first one that puts nothing on top of an existing atom.
+ * free direction, the other 120° side of a single neighbour, then 30° steps either side, all round,
+ * then the 15° steps between them.
+ * A click-placed atom, group or ring takes the first one that is clear (see `clearest`).
  * @param {import('../model/model.js').Model} model
  * @param {string} atomId
  * @param {number} length
@@ -143,33 +173,45 @@ export function directionsToTry(model, atomId, length) {
     const n = /** @type {import('../model/model.js').Atom} */ (model.atoms.get(otherEnd(bonds[0], atomId)));
     out.push(2 * Math.atan2(n.y - atom.y, n.x - atom.x) - best);
   }
-  for (const k of [1, -1, 2, -2]) out.push(best + (k * Math.PI) / 6);
+  for (const k of [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6]) out.push(best + (k * Math.PI) / 6);
+  // Then the 15° steps in between, for gaps the 30° steps miss.
+  for (const k of [1, -1, 3, -3, 5, -5, 7, -7, 9, -9, 11, -11]) out.push(best + (k * Math.PI) / 12);
   const apart = (/** @type {number} */ p, /** @type {number} */ q) => Math.abs(Math.atan2(Math.sin(p - q), Math.cos(p - q))) > 1e-6;
   return out.filter((angle, i) => out.slice(0, i).every((earlier) => apart(angle, earlier)));
 }
 
 /**
- * The first of `options` that puts no new atom on top of an existing one; if none does, the one that
- * keeps them farthest apart.
+ * The first of `options` that is clear: its new bonds cross no existing bond and its atoms keep
+ * 0.6 bond lengths from every existing atom. If none is, the least bad: anything not on top of an
+ * atom, then the fewest crossings, then the most room.
  * @template T
  * @param {import('../model/model.js').Model} model
- * @param {Array<{ points: Array<{ x: number, y: number }>, value: T }>} options best first; not empty
+ * @param {Array<{ points: Point[], bonds?: Array<[Point, Point]>, value: T }>} options best first; not empty
  * @param {number} length bond length
- * @param {Set<string>} [skip]
+ * @param {Set<string>} [skip] the atom the new part joins
  * @returns {T}
  */
 export function clearest(model, options, length, skip) {
   let best = options[0];
-  let bestGap = -1;
+  /** @type {number[] | null} */
+  let bestRank = null;
   for (const option of options) {
-    const gap = clearance(model, option.points, skip);
-    if (gap >= OVERLAP * length) return option.value;
-    if (gap > bestGap + 1e-9) {
+    const room = clearance(model, option.points, skip);
+    const crossed = crossings(model, option.bonds ?? [], skip);
+    if (crossed === 0 && room >= NEAR * length) return option.value;
+    const rank = [room < OVERLAP * length ? 1 : 0, crossed, -room];
+    if (!bestRank || worse(bestRank, rank)) {
       best = option;
-      bestGap = gap;
+      bestRank = rank;
     }
   }
   return best.value;
+}
+
+/** Whether rank `p` is worse than `q`, comparing entries in order. @param {number[]} p @param {number[]} q */
+function worse(p, q) {
+  for (let i = 0; i < p.length; i++) if (Math.abs(p[i] - q[i]) > 1e-9) return p[i] > q[i];
+  return false;
 }
 
 /** Centroid of the given atoms. @param {Array<{ x: number, y: number }>} atoms */

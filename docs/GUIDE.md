@@ -52,7 +52,7 @@ Under the toolbar are three tabs:
 - A dragged bond snaps to 30° steps, so chains fall into the usual 120° zig-zag. Hold Shift for a free angle.
 - A dashed preview shows what you will get before you let go.
 - To close a ring, drag a bond to an existing atom. A halo marks the atom the bond will join. It must be within about two bond lengths.
-- A group or atom added by a click goes into the emptiest direction, and turns a little if it would otherwise land on another atom.
+- A group, ring or atom added by a click goes into the emptiest direction. If it would cross a bond or crowd another atom there, it turns (and a group turns over) to the first direction that is clear, or the least crowded one if none is.
 
 ## Moving around
 

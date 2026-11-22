@@ -10,7 +10,7 @@ import { STYLES } from './ui/styles.js';
 import { toolbarHTML, paletteHTML } from './ui/toolbar.js';
 import { popoverHTML } from './ui/popover.js';
 import { cssToRgb, tint } from './ui/colors.js';
-import { toModel, fit, zoom, hitTest, overlaySVG, rotateHandle, popoverSpot, DEFAULT_SCALE } from './ui/view.js';
+import { toModel, fit, zoom, hitTest, overlaySVG, rotateHandle, popoverSpot, onResize, DEFAULT_SCALE } from './ui/view.js';
 import { bondLength } from './geometry/placement.js';
 import { atomSpec, buttonSymbol } from './model/elements.js';
 import { ringIcon } from './ui/icons.js';
@@ -80,6 +80,8 @@ export class FlippaseEditor extends HTMLElement {
     this.core = null;
     this.view = { s: DEFAULT_SCALE, cx: 0, cy: 0, w: 0, h: 0 };
     this.needsFit = true;
+    /** A redraw was skipped while hidden. */
+    this.stale = false;
     /** @type {import('./render/depict.js').Depiction | null} */
     this.depiction = null;
     this.toolKey = 'select';
@@ -354,7 +356,12 @@ export class FlippaseEditor extends HTMLElement {
 
   /** @internal Re-render the depiction (RDKit) and everything around it. */
   render() {
-    if (!this.core || this.view.w === 0) return;
+    if (!this.core) return;
+    if (this.view.w === 0) {
+      this.stale = true; // hidden: redraw when it shows again
+      return;
+    }
+    this.stale = false;
     const model = this.shown();
     const empty = this.$('.empty');
     if (model.atoms.size === 0) {
@@ -805,10 +812,10 @@ export class FlippaseEditor extends HTMLElement {
   resized() {
     const box = this.$('.viewport').getBoundingClientRect();
     this.view = { ...this.view, w: box.width, h: box.height };
-    if (box.width === 0 || box.height === 0) return; // not visible yet
-    if (this.needsFit) this.fitView();
-    else if (!this.depiction) this.render();
-    else this.place();
+    const next = onResize({ w: box.width, h: box.height, needsFit: this.needsFit, drawn: !!this.depiction, stale: this.stale });
+    if (next === 'fit') this.fitView();
+    else if (next === 'render') this.render();
+    else if (next === 'place') this.place();
   }
 
   /** @internal @param {string} type @param {object} detail */

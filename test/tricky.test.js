@@ -366,6 +366,34 @@ describe.each(BUILDS)('2026-11-15 review fixes on %s', (pkg) => {
     expect(loaded).toBe(canonical(raw, smiles));
   });
 
+  /** How many new bonds cross a bond that was already there. @param {any} before @param {any} after */
+  const crossed = (before, after) => {
+    const old = new Set(before.bonds.map((/** @type {any} */ b) => b.id));
+    const pos = new Map(after.atoms.map((/** @type {any} */ a) => [a.id, a]));
+    const side = (/** @type {any} */ p, /** @type {any} */ q, /** @type {any} */ r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+    let n = 0;
+    for (const nb of after.bonds) {
+      if (old.has(nb.id)) continue;
+      for (const ob of before.bonds) {
+        if ([ob.a, ob.b].includes(nb.a) || [ob.a, ob.b].includes(nb.b)) continue;
+        const [p, q, r, t] = [ob.a, ob.b, nb.a, nb.b].map((id) => pos.get(id));
+        if (side(p, q, r) * side(p, q, t) < -1e-9 && side(r, t, p) * side(r, t, q) < -1e-9) n++;
+      }
+    }
+    return n;
+  };
+
+  it('a click-placed group crosses no bond when another direction is clear', async () => {
+    const { editor } = await makeEditor(pkg);
+    // Ibuprofen's CH: the first clear-looking direction used to send iPr and Ac across the C–OH bond.
+    for (const template of ['iPr', 'Ac']) {
+      expect(editor.load('CC(C)Cc1ccc(cc1)C(C)C(=O)O').ok).toBe(true);
+      const before = editor.getState();
+      expect(gapAfter(editor, { op: 'placeTemplate', template, at: { atom: 'a11' } })).toBeGreaterThan(0.4);
+      expect(crossed(before, editor.getState())).toBe(0);
+    }
+  });
+
   it('a click-placed group never lands on an existing atom when a nearby direction is free', async () => {
     const { editor } = await makeEditor(pkg);
     // Naproxen's CH already has three neighbours: straight into the widest gap, NHAc's carbonyl
@@ -393,9 +421,10 @@ describe.each(BUILDS)('2026-11-15 review fixes on %s', (pkg) => {
     expect(same(editor.getState(), first)).toBe(true);
   });
 
-  it('single clicks on every atom of the fixtures stack almost nothing', async () => {
+  it('single clicks on every atom of the fixtures stack almost nothing and rarely cross a bond', async () => {
     const { editor } = await makeEditor(pkg);
     let stacked = 0;
+    let crossing = 0;
     let placed = 0;
     for (const molecule of FIXTURES.filter((f) => f.smiles.length <= 80)) {
       if (!editor.load(molecule.smiles).ok) continue;
@@ -407,12 +436,15 @@ describe.each(BUILDS)('2026-11-15 review fixes on %s', (pkg) => {
           const old = new Set(before.atoms.map((/** @type {any} */ a) => a.id));
           const fresh = editor.getState().atoms.filter((/** @type {any} */ a) => !old.has(a.id));
           if (fresh.some((/** @type {any} */ a) => before.atoms.some((/** @type {any} */ b) => Math.hypot(a.x - b.x, a.y - b.y) < 0.15))) stacked++;
+          if (crossed(before, editor.getState())) crossing++;
           editor.undo();
         }
       }
     }
     expect(placed).toBeGreaterThan(1000);
     expect(stacked / placed).toBeLessThan(0.005);
+    // What still crosses is mostly inside cages and fused small rings, where no direction is clear.
+    expect(crossing / placed).toBeLessThan(0.03);
   }, SLOW);
 });
 

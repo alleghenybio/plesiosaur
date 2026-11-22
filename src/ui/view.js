@@ -60,6 +60,19 @@ export function zoom(v, /** @type {number} */ factor, /** @type {Point} */ at = 
 const clampScale = (/** @type {number} */ s) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
 
 /**
+ * What to do when the viewport changes size. A hidden editor (0 × 0) draws nothing, so a theme
+ * change or edit made meanwhile leaves the old drawing stale; it is redrawn once visible.
+ * @param {{ w: number, h: number, needsFit: boolean, drawn: boolean, stale: boolean }} state
+ * @returns {'wait' | 'fit' | 'render' | 'place'}
+ */
+export function onResize({ w, h, needsFit, drawn, stale }) {
+  if (w === 0 || h === 0) return 'wait';
+  if (needsFit) return 'fit';
+  if (!drawn || stale) return 'render';
+  return 'place';
+}
+
+/**
  * Where a popover of size w × h goes beside an atom: the spot, kept inside the viewport, that hides
  * the fewest atoms and never the atom itself. Ties keep the first spot: below right.
  * @param {ViewState} v @param {Model} model @param {string} atomId @param {number} w @param {number} h
