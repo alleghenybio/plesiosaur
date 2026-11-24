@@ -52,7 +52,8 @@ export const STYLES = `
 .smiles button { border-color: var(--flippase-border); background: var(--flippase-bg); }
 .smiles button.primary { background: var(--flippase-accent); border-color: var(--flippase-accent); }
 .smiles button.hide { border-color: transparent; background: transparent; color: var(--flippase-muted); min-width: 28px; padding: 0 4px; }
-.zoom { display: inline-flex; align-items: center; gap: 2px; }
+.toolbar .group, .more-menu .group, .zoom { display: inline-flex; align-items: center; gap: 2px; }
+.more-menu .group { flex-wrap: wrap; }
 .zoom-label { color: var(--flippase-muted); font-size: 12px; padding: 0 2px; user-select: none; }
 button {
   font: inherit; color: inherit; background: transparent; cursor: pointer;

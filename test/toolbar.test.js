@@ -45,6 +45,24 @@ describe('toolbar', () => {
     expect(html).toMatch(/<span class="zoom" role="group" aria-label="Zoom">.*zoom:out.*Zoom<\/span>.*zoom:in.*<\/span><span class="sep gap"[^>]*><\/span><button[^>]*zoom:fit/);
   });
 
+  it('wraps whole groups, never a lone button', () => {
+    /** @param {string} html each group span's actions, in order */
+    const groups = (html) => html.split('<span class="group">').slice(1).map((part) => {
+      let depth = 1;
+      for (const m of part.matchAll(/<span\b|<\/span>/g)) {
+        depth += m[0] === '</span>' ? -1 : 1;
+        if (depth === 0) return actions(part.slice(0, m.index));
+      }
+      throw new Error('unclosed group');
+    });
+    for (const compact of [false, true]) {
+      const html = toolbarHTML({ compact, done: true });
+      const grouped = groups(html);
+      expect(grouped.at(-1)).toEqual(['zoom:out', 'zoom:in', 'zoom:fit']);
+      expect(grouped.flat()).toEqual(actions(html).filter((a) => !['menu:more', 'cancel', 'done'].includes(a)));
+    }
+  });
+
   it('offers the drug-discovery elements and deuterium, and no metals or counter-ions', () => {
     const expected = ['C', 'N', 'O', 'S', 'P', 'H', 'D', 'F', 'Cl', 'Br', 'I', 'B', 'Si', 'Se'];
     const palette = actions(paletteHTML('atoms', () => null)).filter((a) => a.startsWith('tool:atom:'));

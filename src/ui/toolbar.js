@@ -14,6 +14,9 @@ const BIN = '<svg class="wedge-icon" viewBox="0 0 16 16" width="16" height="16" 
 // A block eraser rubs out one thing; the bin empties the canvas.
 const ERASER = '<svg class="wedge-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.2 13 L2.6 9.4 L9.4 2.6 L13.9 7.1 L8 13 Z M5.5 6.5 L10 11 M4 13.6 H14" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GAP = '<span class="sep gap" role="separator"></span>'; // stays a short divider in the ⋯ menu
+// A group wraps onto the next row as a whole, so a narrow toolbar never strands one button.
+/** @param {string} html */
+const group = (html) => `<span class="group">${html}</span>`;
 
 /** @param {{ compact: boolean, done: boolean }} opts */
 export function toolbarHTML(opts) {
@@ -59,11 +62,11 @@ export function toolbarHTML(opts) {
   // In a narrow editor the drawing tools stay in one scrolling row and the rest moves behind ⋯
   // (styles.js); in a wide one .row and .overflow lay out as if they weren't there.
   // Copy and Paste sit on the SMILES line.
-  const overflow = [arrange.join(''), view.join(''), zoom.join(GAP)].join(SEP);
+  const overflow = [arrange.join(''), view.join(''), zoom.join(GAP)].map(group).join(SEP);
   const more = `<button type="button" class="more" data-action="menu:more" title="More tools" aria-label="More tools" aria-haspopup="menu">⋯</button>`;
   return `<div class="toolbar" role="toolbar" aria-label="Molecule editor tools"><div class="row">${[
     tools.join(''), history.join(''),
-  ].join(SEP)}<span class="overflow">${SEP}${overflow}</span></div>${more}${done.join('')}</div>`;
+  ].map(group).join(SEP)}<span class="overflow">${SEP}${overflow}</span></div>${more}${done.join('')}</div>`;
 }
 
 /**
