@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { snapAngle, chainPoints } from '../src/geometry/snap.js';
-import { toScreen, toModel, zoom, fit, hitTest, popoverSpot, overlaySVG, hatch, onResize } from '../src/ui/view.js';
+import { toScreen, toModel, zoom, fit, hitTest, popoverSpot, overlaySVG, hatch, onResize, rotateHandle } from '../src/ui/view.js';
 import { createModel, addAtomTo, addBondTo } from '../src/model/model.js';
 import { fitTransform, removedParts } from '../src/geometry/ghosts.js';
 import { BUILDS, makeEditor } from './helpers.js';
@@ -85,6 +85,28 @@ describe('viewport', () => {
     const ringed = overlaySVG(v, model, { hover: null, ghost: null, selected: [a.id, 'a99'] });
     expect(ringed.match(/class="selected"/g)).toHaveLength(1);
     expect(overlaySVG(v, model, { hover: null, ghost: null })).not.toContain('class="selected"');
+  });
+
+  it("keeps the rotate handle's line clear of labels and bonds", () => {
+    const m = createModel();
+    const p = addAtomTo(m, { element: 'C', x: 0, y: 0 });
+    const q = addAtomTo(m, { element: 'C', x: 1.5, y: 0 });
+    addBondTo(m, p.id, q.id, 1);
+    const selection = new Set([p.id, q.id]);
+    const handleOf = () => /** @type {NonNullable<ReturnType<typeof rotateHandle>>} */ (rotateHandle(v, m, selection));
+    expect(handleOf().runs).toHaveLength(1); // nothing above: one line down to the selection
+    // An O just above the selection with a bond running straight up from it, both under the line.
+    const o = addAtomTo(m, { element: 'O', x: 0.75, y: 1 });
+    const c = addAtomTo(m, { element: 'C', x: 0.75, y: 2.5 });
+    addBondTo(m, o.id, c.id, 1);
+    const handle = handleOf();
+    const [cy, oy] = [toScreen(v, c).y, toScreen(v, o).y]; // c above o: cy < oy
+    const ys = handle.runs.flatMap(([top, bottom]) => [top, (top + bottom) / 2, bottom]);
+    expect(ys.length).toBeGreaterThan(0);
+    // 10 px round C, the bond, and 20 px above and below the O's label (room for an H)
+    for (const y of ys) expect(y <= cy - 10 || y >= oy + 20).toBe(true);
+    const svg = overlaySVG(v, m, { hover: null, ghost: null, handle });
+    expect(svg.match(/class="handle-stem"/g)).toHaveLength(handle.runs.length);
   });
 
   it('hits atoms before bonds', () => {

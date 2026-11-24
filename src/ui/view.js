@@ -151,9 +151,10 @@ const HANDLE_CLEAR = 20; // px kept between the handle and any atom, so it never
 
 /**
  * Where the rotate handle sits for a selection of 2+ atoms: above the selection, in viewport px,
- * raised until it is clear of every atom. `stem` is the length of its line down to the selection.
+ * raised until it is clear of every atom. `runs` are the [top, bottom] pieces of its dashed line
+ * down to the selection.
  * @param {ViewState} v @param {Model} model @param {Set<string>} selection
- * @returns {(Point & { stem: number }) | null}
+ * @returns {(Point & { runs: Array<[number, number]> }) | null}
  */
 export function rotateHandle(v, model, selection) {
   const atoms = [...selection].map((id) => model.atoms.get(id)).filter((a) => a !== undefined);
@@ -164,7 +165,36 @@ export function rotateHandle(v, model, selection) {
   const all = [...model.atoms.values()].map((a) => toScreen(v, a));
   let stem = HANDLE_STEM;
   for (let tries = 0; tries < 12 && all.some((p) => Math.hypot(p.x - x, p.y - (top - stem)) < HANDLE_CLEAR); tries++) stem += 10;
-  return { x, y: top - stem, stem };
+  const y = top - stem;
+  return { x, y, runs: stemRuns(v, model, x, y, top) };
+}
+
+/**
+ * The pieces of a vertical line from y = `from` down to `to` that are clear of the drawing, so the
+ * handle's line never runs through a label or along a bond. Each atom keeps the hover ring's
+ * radius clear; a labelled atom twice that up and down, for an H written above or below it.
+ * @param {ViewState} v @param {Model} model @param {number} x @param {number} from @param {number} to
+ * @returns {Array<[number, number]>}
+ */
+function stemRuns(v, model, x, from, to) {
+  const r = Math.max(0.3 * v.s * bondLength(model), 10);
+  const atoms = atomList(model).map((a) => ({ ...toScreen(v, a), tall: a.element !== 'C' }));
+  const bonds = bondList(model).map((b) => [b.a, b.b].map((id) => toScreen(v, /** @type {Point} */ (model.atoms.get(id)))));
+  const clear = (/** @type {number} */ y) =>
+    atoms.every((p) => Math.abs(p.x - x) >= r || Math.abs(p.y - y) >= (p.tall ? 2 * r : r)) &&
+    bonds.every(([a, b]) => segmentDistance({ x, y }, a, b) > 4);
+  /** @type {Array<[number, number]>} */
+  const runs = [];
+  let start = /** @type {number | null} */ (null);
+  for (let y = from; y <= to; y++) {
+    if (clear(y)) start ??= y;
+    else if (start !== null) {
+      runs.push([start, y - 1]);
+      start = null;
+    }
+  }
+  if (start !== null) runs.push([start, to]);
+  return runs.filter(([a, b]) => b - a >= 3);
 }
 
 /** @param {Point} p @param {Point} a @param {Point} b */
@@ -180,7 +210,7 @@ function segmentDistance(p, a, b) {
  * Overlay markup, in viewport px.
  * @param {ViewState} v
  * @param {Model} model
- * @param {{ hover: import('../tools/context.js').Hit, ghost: import('../tools/context.js').Ghost | null, handle?: (Point & { stem?: number }) | null,
+ * @param {{ hover: import('../tools/context.js').Hit, ghost: import('../tools/context.js').Ghost | null, handle?: (Point & { runs: Array<[number, number]> }) | null,
  *   removed?: import('../geometry/ghosts.js').Removed | null, selected?: string[] | null }} state
  */
 export function overlaySVG(v, model, state) {
@@ -199,7 +229,8 @@ export function overlaySVG(v, model, state) {
   if (state.handle && !state.ghost) {
     const h = state.handle;
     // A filled button with a turn arrow and a dashed line: a control, not an atom on a bond.
-    parts.push(`<line class="handle-stem" x1="${h.x}" y1="${h.y}" x2="${h.x}" y2="${h.y + (h.stem ?? HANDLE_STEM)}"/><g class="handle" transform="translate(${h.x} ${h.y})"><title>Drag to rotate (Shift: free angle)</title><circle r="9"/><path d="M4.6 0 A4.6 4.6 0 1 1 1.6 -4.3 M1.6 -4.3 L-1.2 -6.2 M1.6 -4.3 L-0.6 -1.7"/></g>`);
+    const stem = h.runs.map(([a, b]) => `<line class="handle-stem" x1="${h.x}" y1="${a}" x2="${h.x}" y2="${b}"/>`).join('');
+    parts.push(`${stem}<g class="handle" transform="translate(${h.x} ${h.y})"><title>Drag to rotate (Shift: free angle)</title><circle r="9"/><path d="M4.6 0 A4.6 4.6 0 1 1 1.6 -4.3 M1.6 -4.3 L-1.2 -6.2 M1.6 -4.3 L-0.6 -1.7"/></g>`);
   }
   const bondPx = v.s * bondLength(model);
   const { hover, ghost } = state;

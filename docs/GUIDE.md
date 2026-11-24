@@ -91,7 +91,7 @@ Pick the Stereo tool (the wedge icon), then:
 
 A click on a bond with no stereocentre, or on a double bond that cannot have E/Z, is refused with a short reason.
 
-**Stereo only changes when you use the Stereo tool.** Moving an atom, rotating or flipping part of the molecule, adding a group next to a stereocentre, or pressing Clean leaves every centre and every E/Z as it was. A move that would switch a double bond between E and Z is refused.
+**Stereo only changes when you use the Stereo tool.** Moving an atom, rotating or flipping part of the molecule, adding a group next to a stereocentre, or pressing Clean leaves every centre and every E/Z as it was. To keep a centre as it was, a wedge may become a hash or move to another bond; the dashed preview shows positions only, so that change appears when you let go. A move that would switch a double bond between E and Z is refused.
 
 A double bond with unknown E/Z is drawn with a wavy bond beside it. That only happens for a molecule that was loaded or pasted without E/Z on that bond. A double bond you make in the editor, or one that gains E/Z from your edit (a group added to a vinyl, a ring opened), is E or Z as drawn.
 
