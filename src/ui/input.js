@@ -1,7 +1,6 @@
-// Pointer, wheel and keyboard handling for <flippase-editor>. Keys are handled on the element only,
-// never on window or document, and only keys the editor consumes are stopped.
-
-import { zoom } from './view.js';
+// Pointer and keyboard handling for <flippase-editor>. Keys are handled on the element only,
+// never on window or document, and only keys the editor consumes are stopped. The mouse wheel is
+// left to the page, so scrolling over the editor scrolls the page; zoom is on the toolbar.
 
 const DRAG_THRESHOLD = 4; // px before a press becomes a drag
 
@@ -22,7 +21,7 @@ export function attachInput(el) {
   /** @type {{ id: number, start: { x: number, y: number }, hit: any, mode: 'none' | 'tool' | 'pan', moved: boolean, view: any } | null} */
   let press = null;
 
-  const local = (/** @type {PointerEvent | WheelEvent} */ e) => {
+  const local = (/** @type {PointerEvent} */ e) => {
     const box = viewport.getBoundingClientRect();
     return { x: e.clientX - box.left, y: e.clientY - box.top };
   };
@@ -128,23 +127,6 @@ export function attachInput(el) {
     grip.addEventListener('pointerup', end);
     grip.addEventListener('pointercancel', end);
   });
-
-  // Ctrl/Cmd + wheel (and trackpad pinch) zooms around the pointer; a plain wheel pans.
-  viewport.addEventListener(
-    'wheel',
-    (e) => {
-      if (!el.core) return;
-      e.preventDefault();
-      if (e.ctrlKey || e.metaKey) {
-        el.view = zoom(el.view, Math.exp(-e.deltaY / 300), local(e));
-        el.render();
-      } else {
-        el.view = { ...el.view, cx: el.view.cx + e.deltaX / el.view.s, cy: el.view.cy - e.deltaY / el.view.s };
-        el.place();
-      }
-    },
-    { passive: false },
-  );
 
   el.addEventListener('keydown', (e) => {
     if (keydown(el, e)) {

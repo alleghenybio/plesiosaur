@@ -57,7 +57,7 @@ Under the toolbar are three tabs:
 ## Moving around
 
 - Drag empty canvas to pan.
-- Scroll to pan. Ctrl or Cmd plus scroll (or a trackpad pinch) zooms around the pointer.
+- Zoom with the − and + buttons; Fit shows the whole molecule. Scrolling over the editor scrolls the page, as anywhere else.
 - With two or more atoms selected, a handle appears above them. Drag it to rotate the selection in 15° steps. Hold Shift for a free angle.
 
 ## Keys
