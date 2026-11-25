@@ -44,7 +44,7 @@ Click a bond to cycle it: single, double, triple, single.
 Under the toolbar are three tabs:
 
 - **Atoms**: pick an element, then click an atom to change it, click empty canvas to add a lone atom, or drag from an atom to grow a new one.
-- **Groups**: pick a group, then click an atom to attach it. Hovering shows a preview. Drag from the atom to aim the group. A group needs an atom to sit on, so on an empty canvas start with an atom, a bond or a ring.
+- **Groups**: pick a group, then click an atom to attach it. Hovering shows a preview. Drag from the atom to aim the group. On a blank canvas a group starts on a new carbon (OH gives methanol). Once anything is drawn, a group needs an atom: a click on empty space or a bond places nothing.
 - **Rings**: pick a ring, then click a bond to fuse it on, click an atom to attach it by a single bond, or click empty canvas to place it.
 
 ## Drawing

@@ -1,6 +1,6 @@
 // Rings and groups from the template tabs: hover shows a ghost of the result, click
-// places it. Rings fuse onto bonds or go on empty canvas; groups attach to atoms only, and a click
-// anywhere else sends the command anyway so the refusal says why. Dragging
+// places it. Rings fuse onto bonds or go on empty canvas. Groups attach to atoms; on a blank canvas
+// they start on a new carbon, and a click elsewhere sends the command anyway so the refusal says why. Dragging
 // from an atom aims a group, snapping to 30° from the atom's bonds; Shift for free. Rings
 // aren't aimed: a drag with a ring picked pans, as on empty canvas.
 

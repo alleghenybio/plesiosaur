@@ -29,6 +29,7 @@ const CASES = [
   { name: 'placeTemplate =O makes a ketone', start: 'C1CCCCC1', cmd: { op: 'placeTemplate', template: 'oxo', at: { atom: 'a1' } }, smiles: 'O=C1CCCCC1' },
   { name: 'placeTemplate phosphate', start: 'CC', cmd: { op: 'placeTemplate', template: 'OPO3H2', at: { atom: 'a2' } }, smiles: 'CCOP(=O)(O)O' },
   { name: 'placeTemplate group on a lone atom', start: 'C', cmd: { op: 'placeTemplate', template: 'OH', at: { atom: 'a1' } }, smiles: 'CO' },
+  { name: 'placeTemplate group on a blank canvas', start: '', cmd: { op: 'placeTemplate', template: 'COOH', at: { x: 0, y: 0 } }, smiles: 'CC(=O)O', created: ['a1', 'a2', 'a3', 'a4'] },
   { name: 'placeTemplate benzene fused onto benzene', start: 'c1ccccc1', cmd: { op: 'placeTemplate', template: 'benzene', at: { bond: 'b1' } }, smiles: 'c1ccc2ccccc2c1' },
   { name: 'placeTemplate benzene fused onto cyclohexane', start: 'C1CCCCC1', cmd: { op: 'placeTemplate', template: 'benzene', at: { bond: 'b1' } }, smiles: 'c1ccc2c(c1)CCCC2' },
   { name: 'placeTemplate cyclopentane fused onto benzene', start: 'c1ccccc1', cmd: { op: 'placeTemplate', template: 'cyclopentane', at: { bond: 'b1' } }, smiles: 'c1ccc2c(c1)CCC2' },

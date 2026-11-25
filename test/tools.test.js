@@ -187,7 +187,7 @@ describe.each(BUILDS)('aiming a group by dragging on %s', (pkg) => {
     }
   });
 
-  it('a group on empty canvas: no ghost, and a click is refused with a reason', async () => {
+  it('a group on a blank canvas starts on a new carbon; beside a drawing it is refused with a reason', async () => {
     const { editor } = await makeEditor(pkg);
     editor.load('CC');
     let ghost = /** @type {any} */ ('unset');
@@ -212,6 +212,12 @@ describe.each(BUILDS)('aiming a group by dragging on %s', (pkg) => {
     template.click?.(ctx, null, empty, /** @type {any} */ ({}));
     expect(results[1].ok).toBe(true);
     expect(editor.getSmiles()).toBe('CC.c1ccccc1');
+    // On a blank canvas the click places the group on a new carbon.
+    editor.load('');
+    ctx.options.template = 'OH';
+    template.click?.(ctx, null, empty, /** @type {any} */ ({}));
+    expect(results[2].ok).toBe(true);
+    expect(editor.getSmiles()).toBe('CO');
   });
 
   it('a drag from empty canvas is not taken (it pans)', () => {

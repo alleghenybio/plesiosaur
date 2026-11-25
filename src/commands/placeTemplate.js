@@ -1,5 +1,5 @@
 // placeTemplate { template, at }: one command for every template button.
-//   at { x, y }  rings only: free, centred on the point. A group is a substituent, so it needs an atom
+//   at { x, y }  a ring: free, centred on the point. A group: only on a blank canvas, on a new carbon there
 //   at { atom }  groups join through `*` with that bond's order; rings join by a new single bond.
 //                Optional `angle` (degrees, counter-clockwise from +x) aims the new bond; without
 //                it the emptiest direction is used, turned (and a group turned over) if a new
@@ -39,7 +39,15 @@ export function apply(model, cmd, ctx) {
 
 /** @param {Model} model @param {MolData} data @param {number} star @param {any} at */
 function placeGroup(model, data, star, at) {
-  if (at.atom === undefined) throw new CommandError('bad-args', 'A group attaches to an atom, not to empty space or a bond.');
+  if (at.atom === undefined) {
+    // On a blank canvas a group starts on a new carbon, so OH gives methanol, not water. Once
+    // anything is drawn it needs an atom, so a stray click never adds a separate piece.
+    if (at.bond !== undefined || model.atoms.size > 0) {
+      throw new CommandError('bad-args', 'A group attaches to an atom, not to empty space or a bond.');
+    }
+    const point = pointArg(at);
+    at = { atom: addAtomTo(model, { element: 'C', x: point.x, y: point.y }).id };
+  }
   const length = bondLength(model);
   const scale = length / templateBondLength(data);
   const target = atomArg(model, at.atom, 'at.atom');
