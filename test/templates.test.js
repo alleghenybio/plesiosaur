@@ -20,6 +20,25 @@ describe.each(BUILDS)('every template on %s', (pkg) => {
     expect(live()).toBe(0);
   });
 
+  it('a group needs an atom: on empty space or a bond it is refused and nothing changes', async () => {
+    const { editor } = await makeEditor(pkg);
+    editor.load('');
+    const r = editor.dispatch({ op: 'placeTemplate', template: 'OH', at: { x: 0, y: 0 } });
+    expect(r.ok).toBe(false);
+    expect(r.error?.code).toBe('bad-args');
+    expect(editor.getState().atoms).toEqual([]);
+    expect(editor.canUndo()).toBe(false);
+    editor.load('CC');
+    expect(editor.dispatch({ op: 'placeTemplate', template: 'Me', at: { x: 5, y: 5 } }).ok).toBe(false);
+    expect(editor.dispatch({ op: 'placeTemplate', template: 'Me', at: { bond: 'b1' } }).ok).toBe(false);
+    expect(editor.getSmiles()).toBe('CC');
+    // Any atom will do, even a lone one: a carbon, then a hydroxyl on it, is methanol.
+    editor.load('');
+    expect(editor.dispatch({ op: 'addAtom', element: 'C', x: 0, y: 0 }).ok).toBe(true);
+    expect(editor.dispatch({ op: 'placeTemplate', template: 'OH', at: { atom: 'a1' } }).ok).toBe(true);
+    expect(editor.getSmiles()).toBe('CO');
+  });
+
   it.each(TEMPLATES.filter((t) => t.category === 'ring'))('ring $key: on a point, on an atom and fused onto a bond', async (t) => {
     const { editor, raw } = await makeEditor(pkg);
     editor.load('');

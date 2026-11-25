@@ -187,6 +187,33 @@ describe.each(BUILDS)('aiming a group by dragging on %s', (pkg) => {
     }
   });
 
+  it('a group on empty canvas: no ghost, and a click is refused with a reason', async () => {
+    const { editor } = await makeEditor(pkg);
+    editor.load('CC');
+    let ghost = /** @type {any} */ ('unset');
+    /** @type {any[]} */
+    const results = [];
+    const ctx = {
+      ...context(editor),
+      options: { template: 'OH' },
+      setGhost: (/** @type {any} */ g) => (ghost = g),
+      dispatch: (/** @type {any} */ c) => results.push(editor.dispatch(c)),
+    };
+    const empty = { x: 40, y: 40 };
+    template.hover?.(ctx, null, empty);
+    expect(ghost).toBeNull();
+    template.click?.(ctx, null, empty, /** @type {any} */ ({}));
+    expect(results).toHaveLength(1);
+    expect(results[0].ok).toBe(false);
+    expect(results[0].error.message).toMatch(/attaches to an atom/);
+    expect(editor.getSmiles()).toBe('CC');
+    // A ring still goes on empty canvas.
+    ctx.options.template = 'benzene';
+    template.click?.(ctx, null, empty, /** @type {any} */ ({}));
+    expect(results[1].ok).toBe(true);
+    expect(editor.getSmiles()).toBe('CC.c1ccccc1');
+  });
+
   it('a drag from empty canvas is not taken (it pans)', () => {
     expect(template.dragStart?.(/** @type {any} */ ({ options: { template: 'Me' } }), null, { x: 0, y: 0 }, /** @type {any} */ ({}))).toBe(false);
   });

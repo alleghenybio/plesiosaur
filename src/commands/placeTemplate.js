@@ -1,5 +1,5 @@
 // placeTemplate { template, at }: one command for every template button.
-//   at { x, y }  free, centred on the point
+//   at { x, y }  rings only: free, centred on the point. A group is a substituent, so it needs an atom
 //   at { atom }  groups join through `*` with that bond's order; rings join by a new single bond.
 //                Optional `angle` (degrees, counter-clockwise from +x) aims the new bond; without
 //                it the emptiest direction is used, turned (and a group turned over) if a new
@@ -8,7 +8,7 @@
 // Templates are read by RDKit (bridge.template); aromatic rings get their double bonds from RDKit too.
 
 import { addAtomTo, addBondTo, bondBetween, atomList } from '../model/model.js';
-import { bondLength, crowding, directionsToTry, clearest, centroid } from '../geometry/placement.js';
+import { bondLength, crowding, directionsToTry, clearest } from '../geometry/placement.js';
 import { polygon, polygonOnEdge, emptierSide, circumradius, ringOrder } from '../geometry/rings.js';
 import { findTemplate } from '../templates.js';
 import { atomArg, bondArg, numberArg } from './args.js';
@@ -39,16 +39,9 @@ export function apply(model, cmd, ctx) {
 
 /** @param {Model} model @param {MolData} data @param {number} star @param {any} at */
 function placeGroup(model, data, star, at) {
+  if (at.atom === undefined) throw new CommandError('bad-args', 'A group attaches to an atom, not to empty space or a bond.');
   const length = bondLength(model);
   const scale = length / templateBondLength(data);
-  if (at.bond !== undefined) throw new CommandError('bad-args', 'groups attach to an atom or a point, not a bond');
-  if (at.atom === undefined) {
-    const point = pointArg(at);
-    const others = data.atoms.filter((_, i) => i !== star);
-    const mid = centroid(others);
-    addRecords(model, data, (p) => ({ x: point.x + scale * (p.x - mid.x), y: point.y + scale * (p.y - mid.y) }), star);
-    return;
-  }
   const target = atomArg(model, at.atom, 'at.atom');
   const starBond = data.bonds.find((b) => b.a === star || b.b === star);
   if (!starBond) throw new CommandError('bad-args', 'template has no attachment bond');

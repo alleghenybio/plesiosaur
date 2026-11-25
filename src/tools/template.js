@@ -1,5 +1,6 @@
 // Rings and groups from the template tabs: hover shows a ghost of the result, click
-// places it. Rings fuse onto bonds; groups attach to atoms; both can go on empty canvas. Dragging
+// places it. Rings fuse onto bonds or go on empty canvas; groups attach to atoms only, and a click
+// anywhere else sends the command anyway so the refusal says why. Dragging
 // from an atom aims a group, snapping to 30° from the atom's bonds; Shift for free. Rings
 // aren't aimed: a drag with a ring picked pans, as on empty canvas.
 
@@ -12,7 +13,6 @@ import { CONNECT_REACH } from './draw.js';
 function command(ctx, hit, pt) {
   const t = findTemplate(ctx.options.template);
   if (!t) return null;
-  if (hit?.type === 'bond' && t.category === 'group') return null;
   const at = hit?.type === 'atom' ? { atom: hit.id } : hit?.type === 'bond' ? { bond: hit.id } : { x: pt.x, y: pt.y };
   return { op: 'placeTemplate', template: t.key, at };
 }
@@ -72,8 +72,10 @@ export const template = {
 
   hover(ctx, hit, pt) {
     const cmd = pt && command(ctx, hit, pt);
-    // Ghosts only over atoms and bonds; on empty canvas the result appears under the click.
-    ctx.setGhost(cmd && hit ? { model: ctx.preview(cmd) ?? undefined } : null);
+    // Ghosts only over atoms and bonds, and only for a result that can be placed; on empty
+    // canvas a ring appears under the click.
+    const model = cmd && hit ? ctx.preview(cmd) : null;
+    ctx.setGhost(model ? { model } : null);
   },
 
   dragStart(ctx, hit) {

@@ -82,7 +82,7 @@ A command is a plain JSON object: `{ op, ...args }`. Atoms and bonds are named b
 | `setBondOrder` | `bond, order` | 1, 2 or 3 |
 | `deleteAtoms` | `atoms[]` | Also removes their bonds |
 | `deleteBonds` | `bonds[]` | The atoms stay |
-| `placeTemplate` | `template, at` | A group or ring. `at` is `{ atom }`, `{ bond }` (rings only: fuse) or `{ x, y }`. On `{ atom }` it goes where `attachAtom` would put an atom, with a group turned over if that avoids a crossing. `{ atom, angle }` aims it, in degrees. |
+| `placeTemplate` | `template, at` | A group or ring. `at` is `{ atom }`, or for rings only `{ bond }` (fuse) or `{ x, y }` (a free ring). A group always needs an atom. On `{ atom }` it goes where `attachAtom` would put an atom, with a group turned over if that avoids a crossing. `{ atom, angle }` aims it, in degrees. |
 | `moveAtoms` | `atoms[], dx, dy` | |
 | `rotateAtoms` | `atoms[], angle, cx?, cy?` | Degrees, counter-clockwise. An empty list means the whole molecule. |
 | `flipAtoms` | `atoms[], axis` | `horizontal` or `vertical`. Wedges are swapped so the molecule is unchanged. |
