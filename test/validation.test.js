@@ -47,6 +47,22 @@ describe.each(BUILDS)('refusals and fixes on %s', (pkg) => {
     expect(editor.getSmiles()).toBe(canonical(raw, '[O-][n+]1ccccc1'));
   });
 
+  it('a negative O comes first (N-oxides); a negative carbon (an ylide) does not', async () => {
+    const { editor } = await makeEditor(pkg);
+    /** @param {string} smiles @param {string} element what to attach to the N */
+    const labels = (smiles, element) => {
+      editor.load(smiles);
+      const n = editor.getState().atoms.find((/** @type {any} */ a) => a.element === 'N').id;
+      const r = editor.dispatch({ op: 'attachAtom', to: n, element });
+      expect(r.ok).toBe(false);
+      return (r.fixes ?? []).map((f) => f.label);
+    };
+    expect(labels('c1ccncc1', 'O')[0]).toBe('Make it N⁺ and O⁻');
+    expect(labels('CN(C)C', 'O')[0]).toBe('Make it N⁺ and O⁻');
+    expect(labels('CN(C)C', 'C')).toEqual(['Make it N⁺', 'Make it N⁺ and C⁻']);
+    expect(labels('c1ccncc1', 'C')[0]).toBe('Make it N⁺');
+  });
+
   it('every offered fix is accepted when dispatched', async () => {
     const { editor, live } = await makeEditor(pkg);
     const cases = [

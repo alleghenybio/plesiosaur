@@ -12,6 +12,7 @@ import { computeChange, isEmpty } from './change.js';
  */
 
 const MAX_FIXES = 3;
+const HETERO_ANIONS = new Set(['O', 'N', 'S']);
 const SUPERSCRIPT = { '+': '⁺', '-': '⁻' };
 
 /**
@@ -26,7 +27,7 @@ export function findFixes(cmd, base, work, error, ctx) {
   const atomId = error.atom;
   if (!atomId || !work.atoms.has(atomId)) return [];
   const atom = /** @type {import('../model/model.js').Atom} */ (work.atoms.get(atomId));
-  /** @type {Array<{ label: string, corrections: object[], charged: string[] }>} */
+  /** @type {Array<{ label: string, corrections: object[], charged: string[], preferred?: boolean }>} */
   const candidates = [];
 
   // 1. Charge ±1 on the named atom.
@@ -36,12 +37,16 @@ export function findFixes(cmd, base, work, error, ctx) {
   }
 
   // 2. Opposite charges on the atom and a newly bonded neighbour (pyridine + O → N-oxide).
+  //    A negative O, N or S is the usual chemistry (N-oxides, nitrones), so it is offered first;
+  //    a negative carbon (an ylide) keeps its place behind the simpler fixes.
   for (const bond of bondsOf(work, atomId)) {
     const otherId = otherEnd(bond, atomId);
     if (base.bonds.has(bond.id) && base.atoms.has(otherId)) continue;
     const other = /** @type {import('../model/model.js').Atom} */ (work.atoms.get(otherId));
     for (const delta of [1, -1]) {
+      const negative = delta > 0 ? other : atom;
       candidates.push({
+        preferred: HETERO_ANIONS.has(negative.element),
         label: `Make it ${chargeLabel(atom.element, atom.charge + delta)} and ${chargeLabel(other.element, other.charge - delta)}`,
         corrections: [
           { op: 'setCharge', atom: atomId, charge: atom.charge + delta },
@@ -86,7 +91,7 @@ export function findFixes(cmd, base, work, error, ctx) {
     // Odd fixes last: a charge that only works by also carrying H (e.g. [NH+] where N⁺ was meant).
     const hs = result.check.hs;
     const odd = c.charged.some((id) => (hs?.get(id) ?? 0) > 0 && result.model?.atoms.get(id)?.charge);
-    accepted.push({ label: c.label, command, rank: c.corrections.length + (odd ? 10 : 0) });
+    accepted.push({ label: c.label, command, rank: (c.preferred ? 0 : c.corrections.length) + (odd ? 10 : 0) });
   }
   return accepted
     .sort((p, q) => p.rank - q.rank)
