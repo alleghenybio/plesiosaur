@@ -132,7 +132,7 @@ describe.each(BUILDS)('RDKit bridge on %s', (pkg) => {
     expect(editor.formula()?.formula).toBe('C4H12ClN');
   });
 
-  it('has every function flippase needs', async () => {
+  it('has every function Molosaur needs', async () => {
     const { raw } = await countedRDKit(pkg);
     expect(missingRDKit(raw)).toEqual([]);
     expect(missingRDKit({})).toContain('get_mol');

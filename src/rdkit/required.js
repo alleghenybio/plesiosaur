@@ -1,4 +1,4 @@
-// The RDKit.js surface flippase uses. `useRDKit()` checks it once and names anything missing.
+// The RDKit.js surface Molosaur uses. `useRDKit()` checks it once and names anything missing.
 
 /** Functions on the RDKit module. */
 export const REQUIRED_MODULE = ['get_mol', 'set_log_capture', 'version'];

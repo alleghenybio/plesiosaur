@@ -35,7 +35,7 @@ export function depict(bridge, model, view) {
       width,
       height,
       fixedBondLength: s,
-      backgroundColour: [1, 1, 1, 0], // transparent: the ground comes from --flippase-bg
+      backgroundColour: [1, 1, 1, 0], // transparent: the ground comes from --molosaur-bg
       addChiralHs: false, // no H labels at ring fusions: they clutter cage molecules
       wavyBonds: true, // unknown E/Z: a wavy neighbouring bond, not a crossed double bond
       useMolBlockWedging: true, // draw the model's own wedges, hashes and wavy bonds; RDKit doesn't re-pick them

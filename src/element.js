@@ -1,4 +1,4 @@
-// <flippase-editor>: the only host-facing code. Shadow DOM, attributes,
+// <molosaur-editor>: the only host-facing code. Shadow DOM, attributes,
 // methods and lifecycle events. Edits go through the core's dispatch; RDKit comes from useRDKit().
 
 import { createBridge } from './rdkit/bridge.js';
@@ -21,19 +21,19 @@ import { attachInput, pastedInput } from './ui/input.js';
 
 /** @type {ReturnType<typeof createBridge> | null} */
 let bridge = null;
-/** @type {Set<FlippaseEditor>} */
+/** @type {Set<MolosaurEditor>} */
 const waiting = new Set();
 
-export const Flippase = {
+export const Molosaur = {
   /**
-   * Hand flippase an initialized RDKit.js module. Checks every function flippase needs.
+   * Hand Molosaur an initialized RDKit.js module. Checks every function Molosaur needs.
    * @param {any} RDKit
    * @returns {{ ok: boolean, missing?: string[] }}
    */
   useRDKit(RDKit) {
     const missing = missingRDKit(RDKit);
     if (missing.length) {
-      for (const el of waiting) el.fail('rdkit-missing', `RDKit.js lacks functions flippase needs: ${missing.join(', ')}.`);
+      for (const el of waiting) el.fail('rdkit-missing', `RDKit.js lacks functions Molosaur needs: ${missing.join(', ')}.`);
       return { ok: false, missing };
     }
     bridge = createBridge(RDKit);
@@ -43,9 +43,9 @@ export const Flippase = {
   },
 };
 
-const NO_RDKIT = 'RDKit.js has not been set up: call Flippase.useRDKit(RDKit) first.';
+const NO_RDKIT = 'RDKit.js has not been set up: call Molosaur.useRDKit(RDKit) first.';
 
-export class FlippaseEditor extends HTMLElement {
+export class MolosaurEditor extends HTMLElement {
   static get observedAttributes() {
     return ['toolbar', 'readonly', 'show-done', 'hide-smiles'];
   }
@@ -149,7 +149,7 @@ export class FlippaseEditor extends HTMLElement {
       this.$('.footer').textContent = '';
       this.renderBar(); // ring buttons are drawn from RDKit's reading of each template
       this.refreshTheme();
-      this.emit('flippase-ready', {});
+      this.emit('molosaur-ready', {});
     }
   }
 
@@ -161,7 +161,7 @@ export class FlippaseEditor extends HTMLElement {
     p.className = 'message';
     p.textContent = message;
     footer.append(p);
-    this.emit('flippase-error', { code, message });
+    this.emit('molosaur-error', { code, message });
   }
 
   // ---------- public API ----------
@@ -172,7 +172,7 @@ export class FlippaseEditor extends HTMLElement {
     this.dropProposal();
     const result = this.core.load(input);
     if (!result.ok) {
-      this.emit('flippase-error', /** @type {any} */ (result.error));
+      this.emit('molosaur-error', /** @type {any} */ (result.error));
       return result;
     }
     this.selection.clear();
@@ -273,7 +273,7 @@ export class FlippaseEditor extends HTMLElement {
     const open = this.core.getProposal();
     const result = make(this.core);
     if (!result.ok) return result;
-    if (open) this.emit('flippase-proposal', { outcome: 'rejected', label: open.label });
+    if (open) this.emit('molosaur-proposal', { outcome: 'rejected', label: open.label });
     this.closeLayer();
     this.selection.clear();
     this.hover = null;
@@ -287,7 +287,7 @@ export class FlippaseEditor extends HTMLElement {
     const open = this.core?.getProposal();
     if (!this.core || !open) return { ok: false, error: { code: 'no-proposal', message: 'There is no open proposal' } };
     const result = this.core.accept();
-    this.emit('flippase-proposal', { outcome: result.ok ? 'accepted' : 'rejected', label: open.label });
+    this.emit('molosaur-proposal', { outcome: result.ok ? 'accepted' : 'rejected', label: open.label });
     this.afterChange();
     return result;
   }
@@ -297,7 +297,7 @@ export class FlippaseEditor extends HTMLElement {
     const open = this.core?.getProposal();
     if (!this.core || !open) return false;
     this.core.reject();
-    this.emit('flippase-proposal', { outcome: 'rejected', label: open.label });
+    this.emit('molosaur-proposal', { outcome: 'rejected', label: open.label });
     this.render();
     return true;
   }
@@ -307,7 +307,7 @@ export class FlippaseEditor extends HTMLElement {
     const open = this.core?.getProposal();
     if (!open) return;
     /** @type {any} */ (this.core).reject();
-    this.emit('flippase-proposal', { outcome: 'rejected', label: open.label });
+    this.emit('molosaur-proposal', { outcome: 'rejected', label: open.label });
   }
 
   /** @internal False while read-only or while a proposal is shown: the canvas only pans and zooms. */
@@ -321,16 +321,16 @@ export class FlippaseEditor extends HTMLElement {
     return core.peekProposal() ?? core.peek();
   }
 
-  /** Re-read the --flippase-* properties and drawOptions, then redraw. */
+  /** Re-read the --molosaur-* properties and drawOptions, then redraw. */
   refreshTheme() {
     const cs = getComputedStyle(this);
     const read = (/** @type {string} */ name, /** @type {number[]} */ fallback) => cssToRgb(cs.getPropertyValue(name)) ?? fallback;
     this.theme = {
-      accent: read('--flippase-accent', this.theme.accent),
-      add: read('--flippase-diff-add', this.theme.add),
-      change: read('--flippase-diff-change', this.theme.change),
-      error: read('--flippase-error', this.theme.error),
-      fg: cssToRgb(cs.getPropertyValue('--flippase-fg')),
+      accent: read('--molosaur-accent', this.theme.accent),
+      add: read('--molosaur-diff-add', this.theme.add),
+      change: read('--molosaur-diff-change', this.theme.change),
+      error: read('--molosaur-error', this.theme.error),
+      fg: cssToRgb(cs.getPropertyValue('--molosaur-fg')),
     };
     this.render();
   }
@@ -705,8 +705,8 @@ export class FlippaseEditor extends HTMLElement {
         if (arg === 'cancel') return this.cancelSmiles();
         return this.copySmiles(action);
       case 'done':
-        return this.emit('flippase-done', { smiles: this.getSmiles(), molblock: this.getMolblock(), diff: this.getDiff() });
-      case 'cancel': return this.emit('flippase-cancel', {});
+        return this.emit('molosaur-done', { smiles: this.getSmiles(), molblock: this.getMolblock(), diff: this.getDiff() });
+      case 'cancel': return this.emit('molosaur-cancel', {});
       case 'close':
         this.closeLayer();
         return this.focus();

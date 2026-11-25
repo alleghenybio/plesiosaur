@@ -1,4 +1,4 @@
-# flippase
+# Molosaur
 
 A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have (a hit, a generated structure, a pasted SMILES) as much as for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
 
@@ -7,12 +7,12 @@ A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs
 ## What it does
 
 - **Draws and edits small molecules.** Atoms, bonds, chains, rings, common functional groups, charges, wedge and hash bonds, E/Z.
-- **Lets RDKit decide the chemistry.** Valence, aromaticity, stereo and canonical SMILES all come from RDKit.js. flippase has no chemistry rules of its own. "Valid" means RDKit's sanitization accepts the molecule.
+- **Lets RDKit decide the chemistry.** Valence, aromaticity, stereo and canonical SMILES all come from RDKit.js. Molosaur has no chemistry rules of its own. "Valid" means RDKit's sanitization accepts the molecule.
 - **Refuses edits that break the molecule.** An edit RDKit would reject is not applied. Where a small correction makes it valid (a charge, a bond order), the editor offers it as a one-click fix.
 - **Keeps stereo safe.** Moving, rotating, flipping or adding to a molecule never changes a stereocentre or a double bond's E/Z. Only the Stereo tool does.
 - **Shows what changed.** Atoms keep the same ID for the whole session, so the editor can highlight exactly what differs from the molecule you loaded.
-- **Works with any agent or script.** Every edit is a small JSON command. An agent can apply commands directly, or propose a change that a person accepts or rejects. flippase contains no model, vendor or network code.
-- **Fits into any page.** `<flippase-editor>` is a standard web component with no framework and no runtime dependencies. It uses the RDKit.js instance your page already loads.
+- **Works with any agent or script.** Every edit is a small JSON command. An agent can apply commands directly, or propose a change that a person accepts or rejects. Molosaur contains no model, vendor or network code.
+- **Fits into any page.** `<molosaur-editor>` is a standard web component with no framework and no runtime dependencies. It uses the RDKit.js instance your page already loads.
 
 ## Try the demo
 
@@ -28,15 +28,15 @@ Open http://localhost:5174/. The server listens on your machine only.
 ## Use it in a page
 
 ```html
-<flippase-editor></flippase-editor>
+<molosaur-editor></molosaur-editor>
 
 <script type="module">
-  import { Flippase } from './flippase.js';        // registers <flippase-editor>
+  import { Molosaur } from './molosaur.js';        // registers <molosaur-editor>
 
   const RDKit = await window.initRDKitModule();    // your own copy of RDKit.js
-  Flippase.useRDKit(RDKit);
+  Molosaur.useRDKit(RDKit);
 
-  const editor = document.querySelector('flippase-editor');
+  const editor = document.querySelector('molosaur-editor');
   editor.load('CC(=O)Oc1ccccc1C(=O)O');            // SMILES or molfile
 
   // later
@@ -46,7 +46,7 @@ Open http://localhost:5174/. The server listens on your machine only.
 </script>
 ```
 
-`npm run build` writes `dist/flippase.js`, a single ES module. RDKit.js is not bundled.
+`npm run build` writes `dist/molosaur.js`, a single ES module. RDKit.js is not bundled.
 
 ## Edit from code
 
@@ -81,7 +81,7 @@ editor.propose([{ op: 'setElement', atom: 'a3', element: 'N' }], { label: 'Try a
 
 ## Privacy
 
-flippase is meant for structures that must not leave the user's machine.
+Molosaur is meant for structures that must not leave the user's machine.
 
 - **No network.** The package never calls `fetch`, `XMLHttpRequest`, `WebSocket` or anything like them.
 - **No storage.** Nothing is written to `localStorage`, `sessionStorage`, IndexedDB or cookies. The molecule lives in memory and is gone when the editor closes.
@@ -105,7 +105,7 @@ Out of scope: reactions, 3D, biomolecules, polymers, substructure queries, and p
 npm test            # Vitest against two real RDKit.js builds
 npm run lint
 npm run typecheck   # JSDoc types checked by tsc
-npm run build       # dist/flippase.js
+npm run build       # dist/molosaur.js
 npm run check       # all of the above
 ```
 
@@ -113,7 +113,7 @@ The source is plain JavaScript with JSDoc types. Only `src/rdkit/` calls RDKit.j
 
 ## Contributing
 
-flippase is open source but not open to contributions: the repository does not take issues or pull requests. You are welcome to fork it and change it under the license.
+Molosaur is open source but not open to contributions: the repository does not take issues or pull requests. You are welcome to fork it and change it under the license.
 
 ## License
 

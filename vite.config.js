@@ -5,7 +5,7 @@ export default defineConfig({
     lib: {
       entry: 'src/index.js',
       formats: ['es'],
-      fileName: () => 'flippase.js',
+      fileName: () => 'molosaur.js',
     },
     target: 'es2022',
   },

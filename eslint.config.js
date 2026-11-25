@@ -14,7 +14,7 @@ const asGlobals = (names) => Object.fromEntries(names.map((n) => [n, 'readonly']
 
 const noNetworkOrStorage = [
   'fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'localStorage', 'sessionStorage', 'indexedDB',
-].map((name) => ({ name, message: 'flippase makes no network calls and writes no browser storage.' }));
+].map((name) => ({ name, message: 'Molosaur makes no network calls and writes no browser storage.' }));
 
 const base = {
   'no-undef': 'error',

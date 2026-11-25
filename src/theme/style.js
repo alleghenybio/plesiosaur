@@ -16,7 +16,7 @@ export function hexToRgb(hex) {
 }
 
 /**
- * RDKit drawing options for a style. `fg` overrides the carbon colour (from `--flippase-fg`).
+ * RDKit drawing options for a style. `fg` overrides the carbon colour (from `--molosaur-fg`).
  * Elements missing from the palette get the carbon colour, never RDKit's black.
  * @param {Style} style
  * @param {number[]} [fg] [r, g, b]

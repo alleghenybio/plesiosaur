@@ -1,4 +1,4 @@
-// Is an atom a stereocentre? flippase doesn't decide that itself: it asks RDKit
+// Is an atom a stereocentre? Molosaur doesn't decide that itself: it asks RDKit
 // whether a wedge there changes the molecule RDKit reads. Used by the stereo commands.
 
 import { cloneModel } from '../model/model.js';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>flippase demo</title>
+<title>Molosaur demo</title>
 <style>
   :root { --bg: #f6f7f9; --surface: #fff; --fg: #1f2328; --muted: #5d6570; --border: #d8dce2; --accent: #2563eb; color-scheme: light; }
   * { box-sizing: border-box; }
@@ -14,7 +14,7 @@
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
   select, input, button, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
   button { cursor: pointer; }
-  flippase-editor { height: min(70vh, 620px); }
+  molosaur-editor { height: min(70vh, 620px); }
   .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
   @media (max-width: 760px) { .panels { grid-template-columns: 1fr; } }
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-width: 0; }
@@ -27,14 +27,14 @@
 </head>
 <body>
 <main>
-  <h1>flippase demo</h1>
+  <h1>Molosaur demo</h1>
   <p class="sub" id="build">Loading RDKit.js…</p>
   <div class="controls">
     <label>Molecule <select id="pick"></select></label>
     <button id="load" type="button">Load</button>
     <span class="hint">Click an atom for quick edits (drag the popover by its grip). Hover an atom or bond and press <kbd>Delete</kbd> to remove it. Drag empty space to pan, use − and + to zoom, <kbd>Shift</kbd>+drag to select. Stereo tool (wedge icon): click a bond to cycle wedge → hash → wavy → plain, an atom to invert it, a double bond to flip E/Z.</span>
   </div>
-  <flippase-editor id="editor" show-done></flippase-editor>
+  <molosaur-editor id="editor" show-done></molosaur-editor>
   <div class="panels">
     <div class="panel">
       <h2>Output</h2>
@@ -62,9 +62,9 @@
   });
   const RDKit = await window.initRDKitModule({ locateFile: (f) => `/node_modules/${PKG}/dist/${f}` });
   RDKit.disable_logging();
-  const { Flippase } = await import('/src/index.js');
-  const setup = Flippase.useRDKit(RDKit);
-  $('build').textContent = setup.ok ? `RDKit ${RDKit.version()} (${PKG}) · flippase source build` : `RDKit is missing: ${setup.missing.join(', ')}`;
+  const { Molosaur } = await import('/src/index.js');
+  const setup = Molosaur.useRDKit(RDKit);
+  $('build').textContent = setup.ok ? `RDKit ${RDKit.version()} (${PKG}) · Molosaur source build` : `RDKit is missing: ${setup.missing.join(', ')}`;
 
   const fixtures = await (await fetch('/test/fixtures/molecules.json')).json();
   for (const fx of fixtures) $('pick').append(new Option(fx.name, fx.smiles));
@@ -80,12 +80,12 @@
       `diff     ${JSON.stringify(diff)}`,
     ].join('\n');
   };
-  // flippase has no per-edit change event (parked), so the demo refreshes after interactions.
+  // Molosaur has no per-edit change event (parked), so the demo refreshes after interactions.
   for (const type of ['pointerup', 'keyup', 'click', 'paste']) editor.addEventListener(type, () => setTimeout(show, 0));
-  editor.addEventListener('flippase-done', (e) => { $('result').textContent = 'flippase-done\n' + JSON.stringify(e.detail, null, 1); });
-  editor.addEventListener('flippase-cancel', () => { $('result').textContent = 'flippase-cancel'; });
-  editor.addEventListener('flippase-error', (e) => { $('result').textContent = 'flippase-error ' + JSON.stringify(e.detail); });
-  editor.addEventListener('flippase-proposal', (e) => { $('result').textContent = 'flippase-proposal ' + JSON.stringify(e.detail); show(); });
+  editor.addEventListener('molosaur-done', (e) => { $('result').textContent = 'molosaur-done\n' + JSON.stringify(e.detail, null, 1); });
+  editor.addEventListener('molosaur-cancel', () => { $('result').textContent = 'molosaur-cancel'; });
+  editor.addEventListener('molosaur-error', (e) => { $('result').textContent = 'molosaur-error ' + JSON.stringify(e.detail); });
+  editor.addEventListener('molosaur-proposal', (e) => { $('result').textContent = 'molosaur-proposal ' + JSON.stringify(e.detail); show(); });
 
   $('load').onclick = () => { editor.load($('pick').value); show(); };
   $('send').onclick = () => {

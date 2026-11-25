@@ -1,14 +1,14 @@
 {
-  "name": "flippase",
+  "name": "molosaur",
   "version": "0.0.0",
   "description": "An editing-first 2D molecule editor web component built on RDKit.js",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
-  "main": "./dist/flippase.js",
-  "module": "./dist/flippase.js",
+  "main": "./dist/molosaur.js",
+  "module": "./dist/molosaur.js",
   "exports": {
-    ".": "./dist/flippase.js"
+    ".": "./dist/molosaur.js"
   },
   "files": [
     "dist",
@@ -18,7 +18,7 @@
   ],
   "sideEffects": [
     "./src/index.js",
-    "./dist/flippase.js"
+    "./dist/molosaur.js"
   ],
   "scripts": {
     "build": "vite build",

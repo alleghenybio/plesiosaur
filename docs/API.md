@@ -5,11 +5,11 @@ Everything a host page, script or agent can use. Anything not listed here is int
 ## Setup
 
 ```js
-import { Flippase } from 'flippase';   // registers <flippase-editor>
-Flippase.useRDKit(RDKit);              // an initialized RDKit.js module
+import { Molosaur } from 'molosaur';   // registers <molosaur-editor>
+Molosaur.useRDKit(RDKit);              // an initialized RDKit.js module
 ```
 
-`useRDKit` returns `{ ok: true }`, or `{ ok: false, missing: [...] }` naming the RDKit.js functions it could not find. flippase never loads RDKit itself, so a page that already uses RDKit.js keeps a single copy.
+`useRDKit` returns `{ ok: true }`, or `{ ok: false, missing: [...] }` naming the RDKit.js functions it could not find. Molosaur never loads RDKit itself, so a page that already uses RDKit.js keeps a single copy.
 
 Supported RDKit.js: `@rdkit/rdkit` 2025.3.4 and newer. The test suite runs against 2025.3.4 and 2026.9.1.
 
@@ -60,11 +60,11 @@ All events bubble and cross the shadow boundary.
 
 | Event | `detail` | When |
 | --- | --- | --- |
-| `flippase-ready` | `{}` | RDKit is set and the editor can be used |
-| `flippase-done` | `{ smiles, molblock, diff }` | The user pressed Done |
-| `flippase-cancel` | `{}` | The user pressed Cancel |
-| `flippase-error` | `{ code, message }` | Setup failed or a `load()` was refused. Never contains the input. |
-| `flippase-proposal` | `{ outcome, label }` | A proposal closed. `outcome` is `accepted` or `rejected`. |
+| `molosaur-ready` | `{}` | RDKit is set and the editor can be used |
+| `molosaur-done` | `{ smiles, molblock, diff }` | The user pressed Done |
+| `molosaur-cancel` | `{}` | The user pressed Cancel |
+| `molosaur-error` | `{ code, message }` | Setup failed or a `load()` was refused. Never contains the input. |
+| `molosaur-proposal` | `{ outcome, label }` | A proposal closed. `outcome` is `accepted` or `rejected`. |
 
 There is no per-edit change event. Call `getSmiles()` when you need the current structure.
 
@@ -152,7 +152,7 @@ editor.propose(
   [{ op: 'setElement', atom: 'a3', element: 'N' }],
   { label: 'Try an aza analogue' },
 );
-editor.addEventListener('flippase-proposal', (e) => console.log(e.detail.outcome));
+editor.addEventListener('molosaur-proposal', (e) => console.log(e.detail.outcome));
 ```
 
 While a proposal is open the canvas shows the result with diff colours, and the user cannot edit. Accept applies the same commands as one undo step. Any edit, undo, load or new proposal rejects it.
@@ -173,7 +173,7 @@ Map number `n` means atom `an`. Atoms with no map number are additions. IDs miss
 
 ## Driving the editor from an agent
 
-flippase has no model or network code, so it works with any provider or a local model. The host runs the model and passes its output to the editor.
+Molosaur has no model or network code, so it works with any provider or a local model. The host runs the model and passes its output to the editor.
 
 A typical loop:
 
@@ -192,16 +192,16 @@ Two separate channels.
 
 | Property | Used for |
 | --- | --- |
-| `--flippase-bg` | Canvas background |
-| `--flippase-fg` | Bonds, carbon labels, toolbar text |
-| `--flippase-muted` | Secondary text, inactive icons |
-| `--flippase-accent` | Selection, active tool, hover ring |
-| `--flippase-surface` | Toolbar and panel backgrounds |
-| `--flippase-border` | Borders |
-| `--flippase-diff-add` | Diff: added |
-| `--flippase-diff-change` | Diff: changed |
-| `--flippase-error` | Refused atoms, error text |
-| `--flippase-font` | Font |
+| `--molosaur-bg` | Canvas background |
+| `--molosaur-fg` | Bonds, carbon labels, toolbar text |
+| `--molosaur-muted` | Secondary text, inactive icons |
+| `--molosaur-accent` | Selection, active tool, hover ring |
+| `--molosaur-surface` | Toolbar and panel backgrounds |
+| `--molosaur-border` | Borders |
+| `--molosaur-diff-add` | Diff: added |
+| `--molosaur-diff-change` | Diff: changed |
+| `--molosaur-error` | Refused atoms, error text |
+| `--molosaur-font` | Font |
 
 Any CSS colour syntax works, `oklch()` included. The editor re-reads them when an attribute on `<html>` changes (a `data-theme` switch, for example), or when you call `refreshTheme()`.
 
@@ -223,4 +223,4 @@ The built-in style is light. A dark look is set by the host through the properti
 - **Sizing.** The editor fills its box and redraws when the box changes. It can be created inside a hidden modal and will lay itself out when shown.
 - **Keyboard.** Keys are handled on the element only. A key the editor uses (Escape closing its panel, Delete) does not reach the page. A key it does not use passes through.
 - **Reuse.** One element can be reused for many molecules. `load()` resets everything.
-- **Saving.** On your Save button or `flippase-done`, check `isValid()`, then send `getSmiles()` (and `getMolblock()` if you want to keep the layout) in a request body.
+- **Saving.** On your Save button or `molosaur-done`, check `isValid()`, then send `getSmiles()` (and `getMolblock()` if you want to keep the layout) in a request body.

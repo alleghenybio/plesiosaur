@@ -1,7 +1,7 @@
-// Entry point: registers <flippase-editor> and exports Flippase.
+// Entry point: registers <molosaur-editor> and exports Molosaur.
 
-import { Flippase, FlippaseEditor } from './element.js';
+import { Molosaur, MolosaurEditor } from './element.js';
 
-if (!customElements.get('flippase-editor')) customElements.define('flippase-editor', FlippaseEditor);
+if (!customElements.get('molosaur-editor')) customElements.define('molosaur-editor', MolosaurEditor);
 
-export { Flippase };
+export { Molosaur };
