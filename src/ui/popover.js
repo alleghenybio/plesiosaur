@@ -8,7 +8,7 @@ import { MAIN_ELEMENTS, symbolName } from '../model/elements.js';
 /** Substituents: halogens are single atoms; the rest are groups. */
 const ADDS = ['Me', 'Et', 'F', 'Cl', 'Br', 'OH', 'OMe', 'NH2', 'CF3', 'CN'];
 
-/** Lower-case the first letter only, so "tert-Butyl" and "Oxo (C=O)" keep theirs. @param {string} s */
+/** Lower-case the first letter only, so "tert-Butyl" keeps its capital B. @param {string} s */
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 
 /** @param {string} symbol */

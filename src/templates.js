@@ -21,17 +21,17 @@ export const TEMPLATES = [
   // Oxygen
   { key: 'OH', label: 'OH', name: 'Hydroxyl', smiles: '*O', category: 'group' },
   { key: 'OMe', label: 'OMe', name: 'Methoxy', smiles: '*OC', category: 'group' },
-  { key: 'oxo', label: '=O', name: 'Oxo (C=O)', smiles: '*=O', category: 'group' },
+  { key: 'oxo', label: '=O', name: 'Carbonyl', smiles: '*=O', category: 'group' },
   { key: 'CHO', label: 'CHO', name: 'Aldehyde', smiles: '*C=O', category: 'group' },
   { key: 'Ac', label: 'Ac', name: 'Acetyl', smiles: '*C(C)=O', category: 'group' },
   { key: 'COOH', label: 'COOH', name: 'Carboxylic acid', smiles: '*C(=O)O', category: 'group' },
   { key: 'CO2Me', label: 'CO₂Me', name: 'Methyl ester', smiles: '*C(=O)OC', category: 'group' },
   // Nitrogen
   { key: 'NH2', label: 'NH₂', name: 'Amine', smiles: '*N', category: 'group' },
-  { key: 'NHMe', label: 'NHMe', name: 'Methylamine', smiles: '*NC', category: 'group' },
-  { key: 'NMe2', label: 'NMe₂', name: 'Dimethylamine', smiles: '*N(C)C', category: 'group' },
-  { key: 'NHAc', label: 'NHAc', name: 'Acetamide', smiles: '*NC(C)=O', category: 'group' },
-  { key: 'CONH2', label: 'CONH₂', name: 'Amide', smiles: '*C(N)=O', category: 'group' },
+  { key: 'NHMe', label: 'NHMe', name: 'Methylamino', smiles: '*NC', category: 'group' },
+  { key: 'NMe2', label: 'NMe₂', name: 'Dimethylamino', smiles: '*N(C)C', category: 'group' },
+  { key: 'NHAc', label: 'NHAc', name: 'Acetamido', smiles: '*NC(C)=O', category: 'group' },
+  { key: 'CONH2', label: 'CONH₂', name: 'Primary amide', smiles: '*C(N)=O', category: 'group' },
   { key: 'NO2', label: 'NO₂', name: 'Nitro', smiles: '*[N+](=O)[O-]', category: 'group' },
   // Sulfur and phosphorus
   { key: 'SH', label: 'SH', name: 'Thiol', smiles: '*S', category: 'group' },

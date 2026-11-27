@@ -84,6 +84,13 @@ describe('toolbar', () => {
     const groups = paletteHTML('groups', () => null);
     expect(title(groups, 'tool:template:Me')).toBe('Methyl');
     expect(title(groups, 'tool:template:CF3')).toBe('Trifluoromethyl');
+    // Group names, not names of whole molecules (methylamine is CH3NH2); the two amides
+    // are told apart by which end attaches.
+    expect(title(groups, 'tool:template:NHMe')).toBe('Methylamino');
+    expect(title(groups, 'tool:template:NMe2')).toBe('Dimethylamino');
+    expect(title(groups, 'tool:template:NHAc')).toBe('Acetamido');
+    expect(title(groups, 'tool:template:CONH2')).toBe('Primary amide');
+    expect(title(groups, 'tool:template:oxo')).toBe('Carbonyl');
     expect(title(paletteHTML('rings', () => null), 'tool:template:thiazole')).toBe('Thiazole');
     const pop = popoverHTML('a1', 'C');
     expect(title(pop, 'pop:element:N')).toBe('Change to nitrogen');
