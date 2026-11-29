@@ -1,5 +1,5 @@
 // Local-only static server for the examples. Binds to 127.0.0.1, so nothing is reachable from the
-// network, and serves only what the pages need: the examples, Molosaur's source and build, the two
+// network, and serves only what the pages need: the examples, Plesiosaur's source and build, the two
 // RDKit.js builds and the public fixture molecules.
 // Usage: node examples/serve.mjs [port]   then open http://localhost:5174/
 import { createServer } from 'node:http';
@@ -38,6 +38,6 @@ createServer(async (req, res) => {
     res.end('not found');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Molosaur demo: http://localhost:${port}/  (Ctrl+C to stop)`);
+  console.log(`Plesiosaur demo: http://localhost:${port}/  (Ctrl+C to stop)`);
   console.log(`newer RDKit:   http://localhost:${port}/examples/demo/?rdkit=latest`);
 });

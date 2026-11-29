@@ -1,6 +1,6 @@
 // Template table for placeTemplate.
 // Groups attach through `*`; the bond to `*` keeps its order, so `=O` makes a C=O.
-// Every SMILES is read by RDKit, never by Molosaur.
+// Every SMILES is read by RDKit, never by Plesiosaur.
 
 /**
  * `label` is the button text; `name` is the tooltip where the label is an abbreviation.

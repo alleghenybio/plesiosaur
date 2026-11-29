@@ -1,4 +1,4 @@
-// Pointer and keyboard handling for <molosaur-editor>. Keys are handled on the element only,
+// Pointer and keyboard handling for <plesiosaur-editor>. Keys are handled on the element only,
 // never on window or document, and only keys the editor consumes are stopped. The mouse wheel is
 // left to the page, so scrolling over the editor scrolls the page; zoom is on the toolbar.
 
@@ -13,7 +13,7 @@ export function pastedInput(text) {
   return text && text.trim() ? text : null;
 }
 
-/** @param {import('../element.js').MolosaurEditor} el */
+/** @param {import('../element.js').PlesiosaurEditor} el */
 export function attachInput(el) {
   const root = /** @type {ShadowRoot} */ (el.shadowRoot);
   const viewport = /** @type {HTMLElement} */ (root.querySelector('.viewport'));
@@ -156,7 +156,7 @@ export function attachInput(el) {
 
 /**
  * Handle one key. Returns true if the editor consumed it.
- * @param {import('../element.js').MolosaurEditor} el
+ * @param {import('../element.js').PlesiosaurEditor} el
  * @param {KeyboardEvent} e
  */
 function keydown(el, e) {

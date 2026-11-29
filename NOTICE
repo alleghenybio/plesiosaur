@@ -1,8 +1,8 @@
-Molosaur
+Plesiosaur
 Copyright 2026 Allegheny Biosciences
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Molosaur uses RDKit (https://www.rdkit.org), BSD-3-Clause licensed, through
+Plesiosaur uses RDKit (https://www.rdkit.org), BSD-3-Clause licensed, through
 RDKit.js (@rdkit/rdkit). RDKit.js is a peer dependency supplied by the host
 application and is not bundled with or redistributed by this package.

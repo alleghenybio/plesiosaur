@@ -1,7 +1,7 @@
-// Entry point: registers <molosaur-editor> and exports Molosaur.
+// Entry point: registers <plesiosaur-editor> and exports Plesiosaur.
 
-import { Molosaur, MolosaurEditor } from './element.js';
+import { Plesiosaur, PlesiosaurEditor } from './element.js';
 
-if (!customElements.get('molosaur-editor')) customElements.define('molosaur-editor', MolosaurEditor);
+if (!customElements.get('plesiosaur-editor')) customElements.define('plesiosaur-editor', PlesiosaurEditor);
 
-export { Molosaur };
+export { Plesiosaur };

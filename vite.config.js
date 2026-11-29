@@ -5,7 +5,7 @@ export default defineConfig({
     lib: {
       entry: 'src/index.js',
       formats: ['es'],
-      fileName: () => 'molosaur.js',
+      fileName: () => 'plesiosaur.js',
     },
     target: 'es2022',
   },

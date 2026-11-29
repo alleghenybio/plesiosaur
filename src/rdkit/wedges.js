@@ -1,4 +1,4 @@
-// The one place Molosaur reads molfile text: which bonds RDKit drew as
+// The one place Plesiosaur reads molfile text: which bonds RDKit drew as
 // wedge, hash or wavy, and each atom's atom-map number. Input is only a V2000 molblock RDKit itself
 // has just written from a molecule it already built. Per bond line it copies three numbers (the two
 // atom numbers and the stereo code); per atom line, one (the atom-map number); nothing else.

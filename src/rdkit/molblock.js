@@ -23,7 +23,7 @@ export function writeMolblock(model, opts = {}) {
   const atoms = atomList(model);
   const bonds = bondList(model);
   const index = new Map(atoms.map((a, i) => [a.id, i + 1]));
-  const lines = ['', '  molosaur', '', `${p3(atoms.length)}${p3(bonds.length)}  0  0  0  0  0  0  0  0999 V2000`];
+  const lines = ['', '  plesio', '', `${p3(atoms.length)}${p3(bonds.length)}  0  0  0  0  0  0  0  0999 V2000`];
   for (const a of atoms) {
     const map = opts.atomMaps ? idNumber(a.id) : 0;
     lines.push(`${f10(a.x)}${f10(a.y)}${f10(0)} ${a.element.padEnd(3)} 0  0  0  0  0  0  0  0  0${p3(map)}  0  0`);
