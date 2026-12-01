@@ -80,6 +80,7 @@ The line under the toolbar shows the canonical SMILES and follows every edit.
 - **Copy** copies it.
 - **Paste** opens a box for a SMILES or molfile; **Apply** puts it in place of the drawing.
 - Type or edit the text and press Enter (or **Apply**) to replace the drawing. Nothing changes until you do. **Cancel** or Escape drops what you typed.
+- Ctrl/Cmd+Z undoes your typing while there is text to apply. Otherwise it undoes the last change to the drawing, as on the canvas, so right after Enter it brings back the previous molecule.
 
 ## Stereochemistry
 

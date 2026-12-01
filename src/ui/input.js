@@ -155,6 +155,21 @@ export function attachInput(el) {
 }
 
 /**
+ * Cmd/Ctrl+Z undoes; Shift+Cmd/Ctrl+Z and Cmd/Ctrl+Y redo. Call with the modifier held. True if the
+ * key was one of them.
+ * @param {import('../element.js').PlesiosaurEditor} el
+ * @param {KeyboardEvent} e
+ */
+function undoRedo(el, e) {
+  const key = e.key.toLowerCase();
+  if (key === 'z' && e.shiftKey) el.redo();
+  else if (key === 'z') el.undo();
+  else if (key === 'y') el.redo();
+  else return false;
+  return true;
+}
+
+/**
  * Handle one key. Returns true if the editor consumed it.
  * @param {import('../element.js').PlesiosaurEditor} el
  * @param {KeyboardEvent} e
@@ -174,6 +189,8 @@ function keydown(el, e) {
       el.cancelSmiles();
       return true;
     }
+    // With no typed text the line just shows the drawing, so undo and redo mean the drawing's.
+    if (mod && !el.smilesEdited && undoRedo(el, e)) return true;
   }
   if (e.key === 'Escape') {
     if (!root.querySelector('.layer')?.childElementCount && el.core.peekProposal()) return el.reject();
@@ -193,15 +210,7 @@ function keydown(el, e) {
     }
     return false;
   }
-  if (mod && e.key.toLowerCase() === 'z') {
-    if (e.shiftKey) el.redo();
-    else el.undo();
-    return true;
-  }
-  if (mod && e.key.toLowerCase() === 'y') {
-    el.redo();
-    return true;
-  }
+  if (mod && undoRedo(el, e)) return true;
   if (mod && e.key.toLowerCase() === 'c') {
     el.copySmiles();
     return true;
