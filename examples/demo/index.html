@@ -88,17 +88,25 @@
   editor.addEventListener('plesiosaur-proposal', (e) => { $('result').textContent = 'plesiosaur-proposal ' + JSON.stringify(e.detail); show(); });
 
   $('load').onclick = () => { editor.load($('pick').value); show(); };
+  // Commands are JSON. Text that doesn't start like JSON is most often a SMILES from Mapped SMILES ↓.
+  const readCommands = () => {
+    const text = $('cmd').value;
+    try { return JSON.parse(text); } catch {
+      $('result').textContent = /^\s*[[{]/.test(text) ? 'Not valid JSON' : 'Not valid JSON. To propose a structure written as SMILES, press proposeStructure().';
+      return undefined;
+    }
+  };
   $('send').onclick = () => {
-    let cmd;
-    try { cmd = JSON.parse($('cmd').value); } catch { $('result').textContent = 'Not valid JSON'; return; }
+    const cmd = readCommands();
+    if (cmd === undefined) return;
     $('result').textContent = JSON.stringify(editor.dispatch(cmd), null, 1);
     show();
   };
   // propose() takes a list of commands; a single command is wrapped. The editor shows it with
   // Accept and Reject; nothing changes until the user accepts.
   $('propose').onclick = () => {
-    let cmds;
-    try { cmds = JSON.parse($('cmd').value); } catch { $('result').textContent = 'Not valid JSON'; return; }
+    const cmds = readCommands();
+    if (cmds === undefined) return;
     const label = 'Proposal from the demo panel';
     $('result').textContent = JSON.stringify(editor.propose(Array.isArray(cmds) ? cmds : [cmds], { label }), null, 1);
   };
