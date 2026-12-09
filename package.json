@@ -2,7 +2,25 @@
   "name": "plesiosaur",
   "version": "0.0.0",
   "description": "An editing-first 2D molecule editor web component built on RDKit.js",
+  "keywords": [
+    "chemistry",
+    "cheminformatics",
+    "molecule-editor",
+    "rdkit",
+    "smiles",
+    "molfile",
+    "web-component"
+  ],
+  "homepage": "https://github.com/alleghenybio/plesiosaur#readme",
+  "bugs": {
+    "url": "https://github.com/alleghenybio/plesiosaur/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alleghenybio/plesiosaur.git"
+  },
   "license": "Apache-2.0",
+  "author": "Allegheny Biosciences, LLC (https://alleghenybiosciences.ai)",
   "type": "module",
   "private": true,
   "main": "./dist/plesiosaur.js",

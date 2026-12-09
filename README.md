@@ -2,7 +2,7 @@
 
 A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have (a hit, a generated structure, a pasted SMILES) as much as for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
 
-> **Status: pre-alpha.** The editor works end to end in the local demo. It has not been released or published to npm yet.
+> **Status: 1.0 release candidate.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet; 1.0.0 will be.
 
 ## What it does
 
@@ -89,15 +89,17 @@ Plesiosaur is meant for structures that must not leave the user's machine.
 
 Lint rules and tests enforce all three.
 
-## Browsers
+## Scope and support
 
-Desktop Safari 16, Chrome 105 and Edge 105, and newer. Firefox and phones are not tested. The floor comes from CSS container queries, which the narrow-toolbar layout uses. The built file targets ES2022.
+**Browsers.** Desktop Safari 16, Chrome 105 and Edge 105, and newer. Firefox and phones are not supported. The floor comes from CSS container queries, which the narrow-toolbar layout uses. The built file targets ES2022.
 
-## Scope
+**Molecules.** Small, drug-like molecules in 2D. Out of scope: reactions, 3D, biomolecules, polymers, substructure queries, and publication drawing features such as text boxes and arrows.
 
-In scope: small, drug-like molecules in 2D.
+**Versions.** Releases follow [semantic versioning](https://semver.org/). The public API is what [docs/API.md](docs/API.md) documents. Within 1.x it only gains features: nothing in it is removed or changed in a way that breaks a page using it. Bug fixes ship as patch releases (1.0.1, 1.0.2 and so on). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-Out of scope: reactions, 3D, biomolecules, polymers, substructure queries, and publication drawing features such as text boxes and arrows.
+**Bugs.** Report them through [Issues](https://github.com/alleghenybio/plesiosaur/issues), which are for bug reports only. Show the problem with a public or made-up molecule, never a confidential one.
+
+**Contributions.** Plesiosaur is open source but does not take pull requests. You are welcome to fork it and change it under the license. The license does not cover the Plesiosaur name, so please give a fork its own name.
 
 ## Development
 
@@ -111,10 +113,6 @@ npm run check       # all of the above
 
 The source is plain JavaScript with JSDoc types. Only `src/rdkit/` calls RDKit.js, and every change to the molecule goes through one `dispatch` function in `src/core.js`.
 
-## Contributing
-
-Plesiosaur is open source but not open to contributions: the repository does not take issues or pull requests. You are welcome to fork it and change it under the license.
-
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). RDKit is BSD-3-Clause and is not bundled.
+Copyright 2026 [Allegheny Biosciences, LLC](https://alleghenybiosciences.ai). Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). RDKit is BSD-3-Clause and is not bundled.

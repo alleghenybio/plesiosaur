@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in Plesiosaur does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are for bug reports only. Please show the problem with a public or made-up molecule, never a confidential one.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load CC(=O)Oc1ccccc1C(=O)O
+        2. Pick the Eraser and click the ester oxygen
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: molecule
+    attributes:
+      label: Molecule (SMILES)
+      description: A public or made-up molecule that shows the problem.
+  - type: input
+    id: version
+    attributes:
+      label: Plesiosaur version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: rdkit
+    attributes:
+      label: RDKit.js version
+      placeholder: 2025.3.4
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Safari 26.1 on macOS 26.1
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, console errors, or how the editor is set up in your page.
