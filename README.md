@@ -1,8 +1,8 @@
 # Plesiosaur
 
-A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have (a hit, a generated structure, a pasted SMILES) as much as for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
+A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have or for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
 
-> **Status: 1.0 release candidate.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet; 1.0.0 will be.
+> **Status: 1.0 release candidate.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet
 
 ## What it does
 
@@ -91,15 +91,11 @@ Lint rules and tests enforce all three.
 
 ## Scope and support
 
-**Browsers.** Desktop Safari 16, Chrome 105 and Edge 105, and newer. Firefox and phones are not supported. The floor comes from CSS container queries, which the narrow-toolbar layout uses. The built file targets ES2022.
+**Browsers.** It has been tested locally using Safari and Chrome. 
 
-**Molecules.** Small, drug-like molecules in 2D. Out of scope: reactions, 3D, biomolecules, polymers, substructure queries, and publication drawing features such as text boxes and arrows.
+**Bugs.** Report them through [Issues](https://github.com/alleghenybio/plesiosaur/issues), which are for bug reports only. Show the problem with a public or made-up molecule, avoid sending confidential structures. 
 
-**Versions.** Releases follow [semantic versioning](https://semver.org/). The public API is what [docs/API.md](docs/API.md) documents. Within 1.x it only gains features: nothing in it is removed or changed in a way that breaks a page using it. Bug fixes ship as patch releases (1.0.1, 1.0.2 and so on). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
-
-**Bugs.** Report them through [Issues](https://github.com/alleghenybio/plesiosaur/issues), which are for bug reports only. Show the problem with a public or made-up molecule, never a confidential one.
-
-**Contributions.** Plesiosaur is open source but does not take pull requests. You are welcome to fork it and change it under the license. The license does not cover the Plesiosaur name, so please give a fork its own name.
+**Contributions.** Plesiosaur is open source but does not currently take pull requests. You are welcome to fork it and change it under the license. The license does not cover the Plesiosaur name, so please give a fork its own name.
 
 ## Development
 
