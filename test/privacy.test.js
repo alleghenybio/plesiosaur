@@ -55,4 +55,17 @@ describe('source', () => {
       }
     }
   });
+
+  // A browser's enhanced spell check can send what is typed in a field to a server.
+  it('turns spell check off in every text field', () => {
+    const src = new URL('../src', import.meta.url).pathname;
+    let fields = 0;
+    for (const file of files(src)) {
+      for (const tag of readFileSync(file, 'utf8').match(/<(input|textarea)\b[^>]*>/g) ?? []) {
+        fields++;
+        expect(tag, file).toContain('spellcheck="false"');
+      }
+    }
+    expect(fields).toBeGreaterThan(1);
+  });
 });

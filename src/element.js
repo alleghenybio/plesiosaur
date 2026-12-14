@@ -664,7 +664,7 @@ export class PlesiosaurEditor extends HTMLElement {
   openDialog() {
     const layer = this.$('.layer');
     this.popoverAtom = null;
-    layer.innerHTML = `<div class="dialog" role="dialog" aria-label="Paste a structure"><textarea aria-label="SMILES or molfile" placeholder="SMILES or molfile"></textarea>
+    layer.innerHTML = `<div class="dialog" role="dialog" aria-label="Paste a structure"><textarea spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SMILES or molfile" placeholder="SMILES or molfile"></textarea>
 <div class="row"><span class="hint">Replaces the current drawing.</span><button type="button" data-action="close">Cancel</button><button type="button" class="primary" data-action="dialog:import">Apply</button></div></div>`;
     /** @type {HTMLElement} */ (layer.querySelector('textarea')).focus();
   }
