@@ -2,7 +2,7 @@
 
 A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have or for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
 
-> **Status: 1.0 release candidate.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet
+> **Status: 1.0 release candidate.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet.
 
 ## What it does
 
@@ -91,9 +91,9 @@ Lint rules and tests enforce all three.
 
 ## Scope and support
 
-**Browsers.** It has been tested locally using Safari and Chrome. 
+**Browsers.** It has been tested locally using Safari and Chrome.
 
-**Bugs.** Report them through [Issues](https://github.com/alleghenybio/plesiosaur/issues), which are for bug reports only. Show the problem with a public or made-up molecule, avoid sending confidential structures. 
+**Bugs.** Report them through [Issues](https://github.com/alleghenybio/plesiosaur/issues), which are for bug reports only. Show the problem with a public or made-up molecule; avoid sending confidential structures.
 
 **Contributions.** Plesiosaur is open source but does not currently take pull requests. You are welcome to fork it and change it under the license. The license does not cover the Plesiosaur name, so please give a fork its own name.
 

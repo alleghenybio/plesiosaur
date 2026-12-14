@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Issues are for bug reports only. Please show the problem with a public or made-up molecule, never a confidential one.
+        Issues are for bug reports only. Please use a public or made-up molecule; avoid sending confidential structures.
   - type: textarea
     id: what-happened
     attributes:
@@ -27,7 +27,6 @@ body:
     id: molecule
     attributes:
       label: Molecule (SMILES)
-      description: A public or made-up molecule that shows the problem.
   - type: input
     id: version
     attributes:

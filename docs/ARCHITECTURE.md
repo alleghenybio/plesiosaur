@@ -32,13 +32,12 @@ Geometry               src/geometry/           where new atoms go, snapping, rin
 
 ## Rules the code keeps
 
-- **RDKit is the only chemistry reader.** Plesiosaur never interprets SMILES or molfile text itself. It writes a molfile from its model and lets RDKit read it. The single exception is `src/rdkit/wedges.js`, which copies wedge codes and atom-map numbers out of a molfile RDKit has just written.
+- **RDKit is the only chemistry reader.** Plesiosaur writes a molfile from its model and lets RDKit read it; it never parses SMILES or molfile text. The one exception, `src/rdkit/wedges.js`, copies wedge codes and atom-map numbers from a molfile RDKit has just written.
 - **Every change goes through `dispatch`**, or through `load()`, which resets everything. Tools and UI never touch the model.
-- **The model is chemistry-naive.** It stores what was drawn: elements, charges, Kekulé bond orders, coordinates and wedge marks. Implicit hydrogens, aromaticity and stereo perception are RDKit's. Input is read with RDKit's hydrogen removal, so H atoms reach the model only when RDKit keeps them (isotopes, some stereo) or the user draws them.
-- **IDs are stable.** `a1`, `b1` and so on come from a counter that never rewinds. Undoing a delete restores the original ID.
-- **Every RDKit object is freed** in a `finally` block. They live in WASM memory and would otherwise leak.
-- **No network, no storage, no `console` output.** Lint rules and `test/privacy.test.js` enforce it.
-- **No runtime dependencies.** RDKit.js is a peer dependency supplied by the host.
+- **The model is chemistry-naive.** It stores what was drawn: elements, charges, Kekulé bond orders, coordinates and wedge marks. Implicit hydrogens, aromaticity and stereo perception are RDKit's. H atoms reach the model only when RDKit keeps them on input (isotopes, some stereo) or the user draws them.
+- **IDs are stable.** `a1`, `b1` and so on come from a counter that never rewinds; undoing a delete restores the original ID.
+- **Every RDKit object is freed** in a `finally` block, since WASM memory would otherwise leak.
+- **No network, storage, `console` output or runtime dependencies.** Lint rules and `test/privacy.test.js` enforce the first three. RDKit.js is a peer dependency.
 
 ## The model
 
@@ -58,7 +57,7 @@ RDKit draws the molecule as SVG at a fixed scale. `src/render/mapping.js` works 
 
 ## Tests
 
-`npm test` runs Vitest in Node against two real RDKit.js builds: the oldest supported and the newest. Nothing is mocked.
+`npm test` runs Vitest in Node against the oldest supported and the newest RDKit.js. Nothing is mocked.
 
 | File | Covers |
 | --- | --- |
