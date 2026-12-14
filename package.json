@@ -44,7 +44,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p jsconfig.json",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "site": "node examples/build-site.mjs"
   },
   "peerDependencies": {
     "@rdkit/rdkit": ">=2025.3.4-1.0.0"

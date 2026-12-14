@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plesiosaur: a 2D molecule editor</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Draw and edit small molecules in the browser, checked by RDKit.">
+<style>
+  /* Colours from the Allegheny Biosciences site. */
+  :root {
+    --ground: #004a53; --ground-deep: #003a42; --lift: #00717f; --amber: #f39c12; --amber-soft: #f8c470;
+    --page: #f6f3ec; --surface: #fff; --fg: #1f2937; --muted: #4a5760; --border: #d5d9d6; --link: #00717f;
+    --mono: ui-monospace, "JetBrains Mono", Menlo, monospace; --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--link); }
+  .band { color: #fff; background-color: var(--ground);
+    background-image: linear-gradient(135deg, #00717f8c, #004a5300 55%, #003a42b3), radial-gradient(circle at 1px 1px, #ffffff33 0.9px, transparent 0);
+    background-size: auto, 16px 16px; }
+  .band-inner { max-width: 1160px; margin: 0 auto; padding: 28px 20px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--amber-soft); font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .node { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px #f39c1240; }
+  h1 { margin: 0; font: 400 48px/1 var(--serif); letter-spacing: .01em; }
+  h1::after { content: ""; display: block; width: 64px; height: 2px; margin-top: 12px; background: var(--amber); }
+  .lede { margin: 12px 0 0; color: #ffffffd9; font-size: 16px; }
+  .maker { display: flex; flex-direction: column; gap: 6px; padding: 14px 20px; border: 1px solid #ffffff73; border-radius: 12px; background: #003a4299; color: #fff; text-decoration: none; transition: border-color .2s, background-color .2s; }
+  .maker:hover, .maker:focus-visible { border-color: var(--amber); background-color: var(--ground-deep); }
+  .maker-label { color: var(--amber-soft); font: 600 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .maker-name { font: 400 21px/1.15 var(--serif); letter-spacing: .015em; }
+  main { max-width: 1160px; margin: 0 auto; padding: 20px 20px 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 10px; }
+  .hint { color: var(--muted); font-size: 14px; }
+  select, button, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+  button, select { cursor: pointer; }
+  plesiosaur-editor { display: block; height: clamp(560px, 72vh, 760px); }
+  plesiosaur-editor:not(:defined) { display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
+  plesiosaur-editor:not(:defined)::before { content: attr(data-loading); }
+  details { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  textarea { display: block; width: 100%; min-height: 70px; font: 13px var(--mono); }
+  pre { margin: 6px 0 0; padding: 8px; background: var(--page); border-radius: 6px; white-space: pre-wrap; word-break: break-all; font-size: 12.5px; max-height: 280px; overflow: auto; }
+  footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="band-inner">
+    <div>
+      <p class="eyebrow"><span class="node"></span>Open source · 2D molecule editor</p>
+      <h1>Plesiosaur</h1>
+      <p class="lede">Draw and edit small molecules, checked by RDKit. Everything runs in your browser.</p>
+    </div>
+    <a class="maker" href="https://alleghenybiosciences.ai">
+      <span class="maker-label">by</span>
+      <span class="maker-name">Allegheny Biosciences, LLC</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="bar">
+    <select id="pick" aria-label="Load an example molecule">
+      <option value="" selected disabled>Load an example…</option>
+    </select>
+    <span class="hint">Click an atom to change it. Drag from an atom to draw. Every change can be undone.</span>
+  </div>
+
+  <plesiosaur-editor id="editor" data-loading="Loading RDKit.js…"></plesiosaur-editor>
+
+  <details id="dev">
+    <summary>For developers: drive the editor with commands</summary>
+    <p class="hint">Every edit is a small JSON command, the same ones the toolbar sends. A script or AI agent sends them through <code>dispatch()</code>, or through <code>propose()</code> so a person can accept or reject the change. Atoms and bonds are named by ID; <code>getState()</code> lists them. See the <a href="https://github.com/alleghenybio/plesiosaur/blob/main/docs/API.md">API reference</a>.</p>
+    <textarea id="cmd" spellcheck="false" aria-label="Command">{ "op": "placeTemplate", "template": "CF3", "at": { "atom": "a1" } }</textarea>
+    <div class="row">
+      <button id="send" type="button">dispatch()</button>
+      <button id="propose" type="button">propose()</button>
+      <button id="undo" type="button">undo()</button>
+      <button id="state" type="button">getState()</button>
+    </div>
+    <div class="row">
+      <button id="mapped" type="button">Mapped SMILES ↓</button>
+      <button id="structure" type="button">proposeStructure()</button>
+      <span class="hint">For tools that return whole molecules: fill the box with the drawing's mapped SMILES (<code>:7</code> is atom <code>a7</code>), edit it, then propose it.</span>
+    </div>
+    <pre id="result" aria-live="polite"></pre>
+    <pre id="out"></pre>
+  </details>
+
+  <footer>
+    Open source, Apache-2.0 · <a href="https://github.com/alleghenybio/plesiosaur">Source</a> ·
+    <a href="https://github.com/alleghenybio/plesiosaur/blob/main/docs/GUIDE.md">How to use it</a> ·
+    Chemistry by <a href="https://www.rdkit.org">RDKit</a> (BSD-3-Clause)
+  </footer>
+</main>
+
+<script type="module">
+  const EXAMPLES = [
+    ['Aspirin', 'CC(=O)OC1=CC=CC=C1C(=O)O'],
+    ['Caffeine', 'CN1C=NC2=C1C(=O)N(C(=O)N2C)C'],
+    ['Imatinib', 'CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5'],
+    ['Atorvastatin', 'CC(C)C1=C(C(=C(N1CC[C@H](C[C@H](CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4'],
+    ['Morphine', 'CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O'],
+  ];
+  const FIRST = 'Imatinib';
+
+  // On the published site the built editor and RDKit.js sit next to this page. Run locally through
+  // examples/serve.mjs, it uses the source and the installed RDKit.js instead.
+  const local = location.pathname.startsWith('/examples/');
+  const RDKIT_DIR = local ? '/node_modules/@rdkit/rdkit/dist/' : './rdkit/';
+  const EDITOR_JS = local ? '/src/index.js' : './plesiosaur.js';
+
+  const $ = (id) => document.getElementById(id);
+  const editor = $('editor');
+
+  try {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = RDKIT_DIR + 'RDKit_minimal.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.append(s);
+    });
+    const RDKit = await window.initRDKitModule({ locateFile: (f) => RDKIT_DIR + f });
+    RDKit.disable_logging();
+    const { Plesiosaur } = await import(EDITOR_JS);
+    Plesiosaur.useRDKit(RDKit);
+    start(RDKit);
+  } catch {
+    editor.dataset.loading = 'The editor could not load. Try reloading the page.';
+  }
+
+  function start(RDKit) {
+    for (const [name, smiles] of EXAMPLES) $('pick').append(new Option(name, smiles));
+    editor.load(EXAMPLES.find(([name]) => name === FIRST)[1]);
+
+    // Loading an example is an import, so Undo brings back what was there.
+    $('pick').onchange = () => {
+      editor.dispatch({ op: 'import', input: $('pick').value });
+      $('pick').selectedIndex = 0;
+      show();
+    };
+
+    // The editor has no per-edit change event, so the panel refreshes after interactions.
+    const show = () => {
+      if (!$('dev').open) return;
+      $('out').textContent = [
+        `getSmiles()  ${editor.getSmiles()}`,
+        `isValid()    ${JSON.stringify(editor.isValid())}`,
+        `getDiff()    ${JSON.stringify(editor.getDiff())}`,
+      ].join('\n');
+    };
+    $('dev').ontoggle = show;
+    for (const type of ['pointerup', 'keyup', 'paste']) editor.addEventListener(type, () => setTimeout(show, 0));
+    editor.addEventListener('plesiosaur-proposal', (e) => { report('plesiosaur-proposal', e.detail); show(); });
+
+    const report = (label, value) => { $('result').textContent = `${label}\n${JSON.stringify(value, null, 1)}`; };
+    const readCommands = () => {
+      const text = $('cmd').value;
+      try { return JSON.parse(text); } catch {
+        $('result').textContent = /^\s*[[{]/.test(text) ? 'Not valid JSON.' : 'Not valid JSON. To propose a structure written as SMILES, press proposeStructure().';
+        return undefined;
+      }
+    };
+    $('send').onclick = () => {
+      const cmd = readCommands();
+      if (cmd !== undefined) report('dispatch()', editor.dispatch(cmd));
+      show();
+    };
+    // propose() takes a list of commands, so a single command is wrapped.
+    $('propose').onclick = () => {
+      const cmds = readCommands();
+      if (cmds !== undefined) report('propose()', editor.propose(Array.isArray(cmds) ? cmds : [cmds], { label: 'Proposed from the panel' }));
+    };
+    $('undo').onclick = () => { report('undo()', editor.undo()); show(); };
+    $('state').onclick = () => report('getState()', editor.getState());
+    // A host would send a mapped molfile. The page uses mapped SMILES, which is easier to edit by hand,
+    // and asks RDKit (not the editor) to write it.
+    $('mapped').onclick = () => {
+      const mb = editor.getMolblock({ atomMaps: true });
+      const mol = mb ? RDKit.get_mol(mb) : null;
+      try { $('cmd').value = mol ? mol.get_smiles() : ''; } finally { mol?.delete(); }
+    };
+    $('structure').onclick = () => {
+      report('proposeStructure()', editor.proposeStructure($('cmd').value, { label: 'Structure from the panel' }));
+    };
+  }
+</script>
+</body>
+</html>

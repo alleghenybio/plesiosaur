@@ -1,6 +1,6 @@
 // Local-only static server for the examples. Binds to 127.0.0.1, so nothing is reachable from the
 // network, and serves only what the pages need: the examples, Plesiosaur's source and build, the two
-// RDKit.js builds and the public fixture molecules.
+// RDKit.js builds and the public fixture molecules (used by the test bench).
 // Usage: node examples/serve.mjs [port]   then open http://localhost:5174/
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -38,6 +38,7 @@ createServer(async (req, res) => {
     res.end('not found');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Plesiosaur demo: http://localhost:${port}/  (Ctrl+C to stop)`);
-  console.log(`newer RDKit:   http://localhost:${port}/examples/demo/?rdkit=latest`);
+  console.log(`Demo:         http://localhost:${port}/  (Ctrl+C to stop)`);
+  console.log(`Test bench:   http://localhost:${port}/examples/test-bench/  (add ?rdkit=latest for the newer RDKit.js)`);
+  console.log(`Modal host:   http://localhost:${port}/examples/modal-host/`);
 });
