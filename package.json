@@ -1,6 +1,6 @@
 {
   "name": "plesiosaur",
-  "version": "0.0.0",
+  "version": "1.0.0-rc.1",
   "description": "An editing-first 2D molecule editor web component built on RDKit.js",
   "keywords": [
     "chemistry",

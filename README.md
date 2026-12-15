@@ -2,7 +2,7 @@
 
 A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have or for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
 
-> **Status: 1.0 release candidate.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet.
+> **Status: 1.0.0-rc.1, the release candidate for 1.0.** The editor is complete for 1.0 and tested in desktop Safari and Chrome. It is not on npm yet.
 
 ## What it does
 
