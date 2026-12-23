@@ -1,11 +1,12 @@
-// Assembles the public demo in site/ for GitHub Pages: the demo page, the built editor, and a copy of
-// RDKit.js with its license (the page redistributes it, the package does not). Run after npm run build.
+// Assembles the public demo in site/ for GitHub Pages: the demo page, its logo, the built editor, and a
+// copy of RDKit.js with its license (the page redistributes it, the package does not). Run after npm run build.
 import { access, copyFile, mkdir, rm } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const out = new URL('site/', root);
 const files = [
   ['examples/demo/index.html', 'index.html'],
+  ['docs/logo.png', 'logo.png'],
   ['dist/plesiosaur.js', 'plesiosaur.js'],
   ['node_modules/@rdkit/rdkit/dist/RDKit_minimal.js', 'rdkit/RDKit_minimal.js'],
   ['node_modules/@rdkit/rdkit/dist/RDKit_minimal.wasm', 'rdkit/RDKit_minimal.wasm'],

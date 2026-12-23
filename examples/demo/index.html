@@ -21,6 +21,8 @@
     background-image: linear-gradient(135deg, #00717f8c, #004a5300 55%, #003a42b3), radial-gradient(circle at 1px 1px, #ffffff33 0.9px, transparent 0);
     background-size: auto, 16px 16px; }
   .band-inner { max-width: 1160px; margin: 0 auto; padding: 28px 20px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .logo { flex: none; width: 128px; height: 128px; border-radius: 8px; }
   .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--amber-soft); font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
   .node { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px #f39c1240; }
   h1 { margin: 0; font: 400 48px/1 var(--serif); letter-spacing: .01em; }
@@ -50,10 +52,13 @@
 <body>
 <header class="band">
   <div class="band-inner">
-    <div>
-      <p class="eyebrow"><span class="node"></span>Open source · 2D molecule editor</p>
-      <h1>Plesiosaur</h1>
-      <p class="lede">Draw and edit small molecules, checked by RDKit. Everything runs in your browser.</p>
+    <div class="brand">
+      <img id="logo" class="logo" alt="" width="128" height="128">
+      <div>
+        <p class="eyebrow"><span class="node"></span>Open source · 2D molecule editor</p>
+        <h1>Plesiosaur</h1>
+        <p class="lede">Draw and edit small molecules, checked by RDKit. Everything runs in your browser.</p>
+      </div>
     </div>
     <a class="maker" href="https://alleghenybiosciences.ai">
       <span class="maker-label">by</span>
@@ -116,6 +121,7 @@
 
   const $ = (id) => document.getElementById(id);
   const editor = $('editor');
+  $('logo').src = local ? '/docs/logo.png' : './logo.png';
 
   try {
     await new Promise((resolve, reject) => {

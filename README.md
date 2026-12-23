@@ -4,6 +4,8 @@ A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs
 
 > **Status: 1.0.0, the first stable release.** Tested in desktop Safari and Chrome. It is not on npm yet.
 
+![The editor with imatinib loaded and a suggested change waiting for Accept or Reject](docs/screenshot.png)
+
 ## What it does
 
 - **Draws and edits small molecules.** Atoms, bonds, chains, rings, common functional groups, charges, wedge and hash bonds, E/Z.
