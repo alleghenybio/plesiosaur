@@ -115,5 +115,5 @@ A script or AI agent can suggest a change instead of making it. The canvas previ
 - 2D only. A 3D molfile is read as its flat projection.
 - Up to 999 atoms.
 - Hydrogens RDKit can work out are not drawn, so a molfile with every H written out looks the same as its SMILES. Deuterium and hydrogens you draw stay.
-- Racemic or relative stereo markings, dative bonds and query features are refused on load, never dropped silently.
+- Racemic or relative stereo labels, dative (arrow) bonds and query bonds are refused on load. Query atoms such as "any atom" or "N or O" load as a plain `*` atom, and other query conditions are ignored.
 - There are no buttons for metals or counter-ions. Paste a salt instead, for example `CC(=O)[O-].[Na+]`. Any element RDKit knows loads, edits and exports as usual.

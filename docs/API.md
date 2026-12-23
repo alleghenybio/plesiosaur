@@ -1,6 +1,6 @@
 # API reference
 
-Everything a host page, script or agent can use. Anything not listed here is internal and may change.
+Everything a host page, script or agent can use. Nothing listed here will change in a way that breaks your code before 2.0. Anything else is internal.
 
 ## Setup
 

@@ -77,8 +77,6 @@ editor.propose([{ op: 'setElement', atom: 'a3', element: 'N' }], { label: 'Try a
 | --- | --- |
 | [docs/GUIDE.md](docs/GUIDE.md) | Using the editor: tools, keys, stereo, diff, what gets refused and why |
 | [docs/API.md](docs/API.md) | Attributes, methods, events, every command, theming, driving it from an agent |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised |
-
 ## Privacy
 
 Plesiosaur is meant for structures that must not leave the user's machine.
