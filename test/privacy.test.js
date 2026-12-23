@@ -1,4 +1,4 @@
-// Hard constraints 2, 3 and 10: no network, no storage, no structure in errors or the console.
+// The privacy guarantees: no network, no storage, no structure in errors or the console.
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';

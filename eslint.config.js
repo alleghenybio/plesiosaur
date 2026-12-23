@@ -1,5 +1,5 @@
 // Flat config with no plugin packages, so linting adds no dependencies.
-// The restricted globals enforce the hard constraints: no network, no browser storage.
+// The restricted globals enforce the privacy guarantees: no network, no browser storage.
 
 const browser = [
   'window', 'document', 'customElements', 'HTMLElement', 'CustomEvent', 'Event', 'KeyboardEvent',

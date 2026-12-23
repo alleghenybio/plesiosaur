@@ -1,4 +1,4 @@
-# Plesiosaur
+<p align="center"><img src="docs/logo.png" alt="Plesiosaur" width="240"></p>
 
 A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs/JSMinimalLib.html). It is made for editing a molecule you already have or for drawing one from scratch, and it can be driven by a script or an AI agent through the same commands the toolbar uses.
 
@@ -86,8 +86,9 @@ Plesiosaur is meant for structures that must not leave the user's machine.
 - **No network.** The package never calls `fetch`, `XMLHttpRequest`, `WebSocket` or anything like them.
 - **No storage.** Nothing is written to `localStorage`, `sessionStorage`, IndexedDB or cookies. The molecule lives in memory and is gone when the editor closes.
 - **No structures in logs or errors.** Errors carry a code and a generic message, never the input.
+- **No spell check.** Text fields turn it off, since a browser's enhanced spell check can send what is typed to a server.
 
-Lint rules and tests enforce all three.
+Lint rules and tests enforce all four.
 
 ## Scope and support
 
@@ -95,7 +96,7 @@ Lint rules and tests enforce all three.
 
 **Bugs.** Report them through [Issues](https://github.com/alleghenybio/plesiosaur/issues), which are for bug reports only. Show the problem with a public or made-up molecule; avoid sending confidential structures.
 
-**Contributions.** Plesiosaur is open source but does not currently take pull requests. You are welcome to fork it and change it under the license. The license does not cover the Plesiosaur name, so please give a fork its own name.
+**Contributions.** Plesiosaur is open source but does not currently take pull requests. You are welcome to fork it and change it under the license.
 
 ## Development
 
@@ -111,4 +112,4 @@ The source is plain JavaScript with JSDoc types. Only `src/rdkit/` calls RDKit.j
 
 ## License
 
-Copyright 2026 [Allegheny Biosciences, LLC](https://alleghenybiosciences.ai). Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). RDKit is BSD-3-Clause and is not bundled.
+Copyright 2026 [Allegheny Biosciences, LLC](https://alleghenybiosciences.ai). Licensed under [Apache-2.0](LICENSE).
