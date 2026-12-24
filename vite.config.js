@@ -12,5 +12,7 @@ export default defineConfig({
   test: {
     include: ['test/**/*.test.js'],
     environment: 'node',
+    // A file's first test also loads RDKit.js's WebAssembly, which can take seconds on a busy CI machine.
+    testTimeout: 30_000,
   },
 });
