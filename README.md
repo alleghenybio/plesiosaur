@@ -19,14 +19,7 @@ A 2D molecule editor for the web, built on [RDKit.js](https://www.rdkit.org/docs
 
 ## Try the demo
 
-Requires Node 22 or newer.
-
-```sh
-npm install
-node examples/serve.mjs
-```
-
-Open http://localhost:5174/. The server listens on your machine only.
+Open [alleghenybio.github.io/plesiosaur](https://alleghenybio.github.io/plesiosaur/) in desktop Safari or Chrome. Everything runs in your browser.
 
 ## Use it in a page
 
@@ -100,6 +93,15 @@ Lint rules and tests enforce all four.
 **Contributions.** Plesiosaur is open source but does not currently take pull requests. You are welcome to fork it and change it under the license.
 
 ## Development
+
+Requires Node 22 or newer. To run the demo on your own machine:
+
+```sh
+npm install
+node examples/serve.mjs   # then open http://localhost:5174/
+```
+
+Tests and checks:
 
 ```sh
 npm test            # Vitest against two real RDKit.js builds
