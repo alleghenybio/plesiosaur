@@ -1,53 +1,75 @@
 name: Bug report
-description: Something in Plesiosaur does not work as documented.
+description: Something in the editor doesn't work as it should.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Issues are for bug reports only. Please use a public or made-up molecule; avoid sending confidential structures.
+        Thanks for reporting a problem. Give it a short title above, then fill in the boxes below. The steps that make the problem happen are the most useful part.
+
+        **Reports are public.** Use a public molecule or a made-up one, never a confidential structure.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - The demo site
+        - My own page or app
+    validations:
+      required: true
   - type: textarea
     id: what-happened
     attributes:
-      label: What happened
-      description: What you did, what you expected, and what happened instead.
+      label: What went wrong?
+      description: What you expected, and what happened instead.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to make it happen
+      description: Start from a freshly loaded page.
       placeholder: |
-        1. Load CC(=O)Oc1ccccc1C(=O)O
+        1. Load aspirin
         2. Pick the Eraser and click the ester oxygen
-        3. ...
+        3. The editor shows ...
     validations:
       required: true
   - type: input
     id: molecule
     attributes:
       label: Molecule (SMILES)
-  - type: input
-    id: version
-    attributes:
-      label: Plesiosaur version
-      placeholder: 1.0.0
-    validations:
-      required: true
-  - type: input
-    id: rdkit
-    attributes:
-      label: RDKit.js version
-      placeholder: 2025.3.4
-  - type: input
+      description: Copy it from the SMILES line under the toolbar, if the problem involves a molecule.
+  - type: dropdown
     id: browser
     attributes:
-      label: Browser and operating system
-      placeholder: Safari 26.1 on macOS 26.1
+      label: Browser
+      description: Plesiosaur is tested in desktop Safari and Chrome.
+      options:
+        - Safari
+        - Chrome
+        - Edge
+        - Firefox
+        - Other
     validations:
       required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Computer
+      options:
+        - Mac
+        - Windows
+        - Linux
+        - Other
+  - type: input
+    id: versions
+    attributes:
+      label: Versions, if you use Plesiosaur in your own page
+      description: Leave blank if you used the demo site.
+      placeholder: Plesiosaur 1.0.0, RDKit.js 2025.3.4
   - type: textarea
     id: more
     attributes:
       label: Anything else
-      description: Screenshots, console errors, or how the editor is set up in your page.
+      description: Screenshots help; paste or drag an image here. In your own page, add any errors from the browser console.

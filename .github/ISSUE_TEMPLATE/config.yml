@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Documentation
+  - name: How to use the editor
     url: https://github.com/alleghenybio/plesiosaur/blob/main/docs/GUIDE.md
-    about: How the editor works, and what it refuses and why.
+    about: The guide to the tools, and what the editor refuses and why.

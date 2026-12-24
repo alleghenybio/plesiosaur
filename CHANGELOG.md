@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to Plesiosaur, newest first. Versions follow [semantic versioning](https://semver.org/).
+Notable changes to Plesiosaur, newest first.
 
 ## 1.0.0 (2026-12-17)
 

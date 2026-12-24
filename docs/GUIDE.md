@@ -117,3 +117,7 @@ A script or AI agent can suggest a change instead of making it. The canvas previ
 - Hydrogens RDKit can work out are not drawn, so a molfile with every H written out looks the same as its SMILES. Deuterium and hydrogens you draw stay.
 - Racemic or relative stereo labels, dative (arrow) bonds and query bonds are refused on load. Query atoms such as "any atom" or "N or O" load as a plain `*` atom, and other query conditions are ignored.
 - There are no buttons for metals or counter-ions. Paste a salt instead, for example `CC(=O)[O-].[Na+]`. Any element RDKit knows loads, edits and exports as usual.
+
+## Found a bug?
+
+[Report it with the bug form](https://github.com/alleghenybio/plesiosaur/issues/new?template=bug_report.yml). Reports are public, so use a public or made-up molecule.

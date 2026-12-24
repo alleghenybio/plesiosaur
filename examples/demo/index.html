@@ -35,6 +35,7 @@
   main { max-width: 1160px; margin: 0 auto; padding: 20px 20px 32px; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 10px; }
   .hint { color: var(--muted); font-size: 14px; }
+  .report { margin-left: auto; font-size: 14px; }
   select, button, textarea { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
   button, select { cursor: pointer; }
   plesiosaur-editor { display: block; height: clamp(560px, 72vh, 760px); }
@@ -73,6 +74,8 @@
       <option value="" selected disabled>Load an example…</option>
     </select>
     <span class="hint">Click an atom to change it. Drag from an atom to draw. Every change can be undone.</span>
+    <!-- A new tab keeps the drawing here while the steps are written down. -->
+    <a class="report" href="https://github.com/alleghenybio/plesiosaur/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a>
   </div>
 
   <plesiosaur-editor id="editor" data-loading="Loading RDKit.js…"></plesiosaur-editor>
@@ -99,6 +102,7 @@
   <footer>
     Open source, Apache-2.0 · <a href="https://github.com/alleghenybio/plesiosaur">Source</a> ·
     <a href="https://github.com/alleghenybio/plesiosaur/blob/main/docs/GUIDE.md">How to use it</a> ·
+    <a href="https://github.com/alleghenybio/plesiosaur/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a> ·
     Chemistry by <a href="https://www.rdkit.org">RDKit</a> (BSD-3-Clause)
   </footer>
 </main>
